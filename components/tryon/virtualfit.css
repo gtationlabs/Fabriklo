@@ -1,0 +1,247 @@
+/*
+ * VirtualFit spatial try-on arc. Every rule is scoped under .vf. The spec's
+ * full-screen `position:fixed` layers are `position:absolute` inside the
+ * section, which fills the screen under the site header.
+ */
+.vf {
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --MH: min(78vh, 62vw);
+  --CW: min(14.8vw, 33vh);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: calc(100svh - var(--vf-offset, 0px));
+  min-height: 520px;
+  background: #e9e4dc;
+  color: #fff;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.vf *, .vf *::before, .vf *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.vf button, .vf a { font: inherit; color: inherit; background: none; border: 0; text-decoration: none; }
+@media (pointer: fine) {
+  .vf, .vf button, .vf a { cursor: none; }
+}
+
+/* 1. Room */
+.vf .room {
+  position: absolute; inset: -3%;
+  background: var(--room) center / cover no-repeat;
+  filter: blur(2.5px) saturate(1.05);
+  transform: scale(1.08);
+  will-change: transform;
+}
+.vf .room::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(70% 60% at 50% 45%, rgba(255, 252, 246, .10), rgba(40, 30, 20, .16));
+}
+
+/* 2. Ghost word */
+.vf .ghost {
+  position: absolute; z-index: 2; left: 50%;
+  top: calc(50% - var(--MH) * .42);
+  transform: translate(-50%, 0);
+  font: 900 calc(var(--MH) * .42) / .8 var(--sans);
+  letter-spacing: -.04em;
+  color: rgba(255, 255, 255, .3);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .35);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+  white-space: nowrap; pointer-events: none;
+}
+.vf .ghost span { display: inline-block; will-change: transform; }
+
+/* 3. Glass */
+.vf .glass {
+  background: linear-gradient(155deg, rgba(250, 248, 245, .30), rgba(150, 144, 136, .20) 48%, rgba(205, 200, 192, .24));
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, .5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(255, 255, 255, .12), 0 20px 50px -24px rgba(40, 30, 20, .45);
+}
+
+/* 4. Tabs */
+.vf .tabs {
+  position: absolute; z-index: 30; left: 50%; top: 4.2vh; transform: translateX(-50%);
+  display: flex; gap: 2px; padding: 5px; border-radius: 999px;
+}
+.vf .tabs button {
+  position: relative; z-index: 1; height: 38px; padding: 0 22px; border-radius: 999px;
+  font: 500 14px/1 var(--sans); color: rgba(30, 30, 32, .72); white-space: nowrap;
+  transition: color .4s var(--ease);
+}
+.vf .tabs button.on { color: #111; }
+.vf .tabs .pill {
+  position: absolute; z-index: 0; left: 0; top: 5px; height: 38px; width: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, .92); box-shadow: 0 4px 14px -6px rgba(0, 0, 0, .3);
+  transition: transform .6s var(--ease), width .6s var(--ease);
+}
+
+/* 5. Rail */
+.vf .rail {
+  position: absolute; z-index: 30; left: max(18px, 1.8vw); top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 10px; padding: 8px; border-radius: 999px;
+}
+.vf .rail > * {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  color: rgba(30, 30, 32, .8); transition: background-color .3s var(--ease);
+}
+.vf .rail > *:hover { background: rgba(255, 255, 255, .35); }
+.vf .rail > .on, .vf .rail > .on:hover { background: rgba(255, 255, 255, .9); color: #111; }
+.vf .rail svg { width: 20px; height: 20px; }
+
+/* 6. Stage and cards */
+.vf .stage { position: absolute; inset: 0; z-index: 10; touch-action: pan-y; }
+.vf .arc { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.vf .card {
+  position: absolute; left: calc(var(--CW) * -.5); top: calc(var(--CW) * -.71);
+  width: var(--CW); height: calc(var(--CW) * 1.42);
+  border-radius: 22px; overflow: hidden; will-change: transform, opacity;
+}
+.vf .card .g {
+  position: absolute; left: 8%; right: 8%; top: 5%; height: 66%;
+  background: var(--garm) no-repeat; background-size: 320% 212.5%;
+  filter: drop-shadow(0 14px 14px rgba(40, 30, 20, .22));
+}
+.vf .card .nm, .vf .card .pr {
+  position: absolute; left: 0; right: 0; text-align: center; color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .18); white-space: nowrap;
+}
+.vf .card .nm { bottom: 17%; font: 500 calc(var(--CW) * .068) / 1.2 var(--sans); }
+.vf .card .pr { bottom: 7%; font: 700 calc(var(--CW) * .095) / 1.1 var(--sans); }
+.vf .card .sheen {
+  position: absolute; inset: 0; pointer-events: none; transform: translateX(-100%);
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .5) 50%, transparent 60%);
+}
+
+/* 7. Model */
+.vf .model {
+  position: absolute; z-index: 50; left: 50%; bottom: 0; transform: translateX(-50%);
+  height: var(--MH); aspect-ratio: 524 / 1360; pointer-events: none;
+}
+.vf .model .fig {
+  position: absolute; inset: 0;
+  background: var(--model) no-repeat; background-size: 513% 111.76%; background-position-y: 100%;
+}
+.vf .model #mCur { visibility: hidden; }
+.vf .model #mNext { clip-path: inset(0 0 100% 0); transform-origin: 50% 100%; }
+.vf .model .grid {
+  position: absolute; inset: 0; clip-path: inset(0 0 100% 0); mix-blend-mode: screen;
+  background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(255, 255, 255, .22) 5px 6px);
+}
+.vf .model .scan {
+  position: absolute; left: -14%; width: 128%; top: 0; height: 2px; opacity: 0;
+  background: linear-gradient(90deg, transparent, #fff 18%, #fff 82%, transparent);
+  box-shadow: 0 0 18px 4px rgba(255, 255, 255, .75), 0 0 60px 10px rgba(190, 225, 255, .45);
+}
+.vf .model .scan::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(var(--MH) * .12);
+  background: linear-gradient(to top, rgba(220, 238, 255, .32), transparent);
+}
+
+/* 8. Arrows */
+.vf .arw {
+  position: absolute; z-index: 30; top: 50%; transform: translateY(-50%);
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #222;
+}
+.vf .arw svg { width: 16px; height: 16px; }
+.vf .arw.prev { left: calc(max(18px, 1.8vw) + 76px); }
+.vf .arw.next { right: max(18px, 1.8vw); }
+
+/* 9. Buy card */
+.vf .buy {
+  position: absolute; z-index: 60; left: 50%; bottom: 4.6vh; transform: translateX(-50%);
+  width: min(640px, calc(100% - 32px));
+  display: flex; align-items: center; gap: 22px; padding: 12px 22px 12px 12px; border-radius: 24px;
+  color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .18);
+}
+.vf .buy .th {
+  position: relative; flex: none; width: 64px; height: 64px; border-radius: 14px; overflow: hidden;
+  background: rgba(255, 255, 255, .3);
+}
+.vf .buy .th i {
+  position: absolute; inset: 6px; background: var(--garm) no-repeat; background-size: 320% 212.5%;
+}
+.vf .buy .info { flex: 1 1 auto; min-width: 0; }
+.vf .ln { position: relative; display: block; height: 1.15em; line-height: 1.15; overflow: hidden; }
+.vf .ln > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vf .ln > span + span { position: absolute; left: 0; top: 0; right: 0; }
+.vf .buy .nm { font: 600 16px/1.15 var(--sans); }
+.vf .buy .pr { margin-top: 4px; font: 500 14px/1.15 var(--sans); opacity: .9; }
+.vf .buy .lbl { font: 500 12px/1.15 var(--sans); opacity: .85; }
+.vf .buy .opt { flex: none; display: flex; flex-direction: column; gap: 7px; }
+.vf .buy .sizes, .vf .buy .dots { display: flex; gap: 6px; align-items: center; }
+.vf .buy .sizes button {
+  width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .22);
+  font: 600 11px/1 var(--sans); color: #fff; text-shadow: inherit;
+  transition: transform .25s var(--ease), background-color .3s var(--ease), color .3s var(--ease);
+}
+.vf .buy .sizes button.on { background: #fff; color: #111; text-shadow: none; }
+.vf .buy .sizes button:active { transform: scale(.9); }
+.vf .buy .col .lbl { width: 9.5em; }
+.vf .buy .dots { height: 30px; gap: 9px; padding-left: 3px; }
+.vf .buy .dots button {
+  width: 18px; height: 18px; border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08);
+  transition: box-shadow .35s var(--ease), transform .25s var(--ease);
+}
+.vf .buy .dots button.on { box-shadow: 0 0 0 2px rgba(255, 255, 255, .95), 0 0 0 4px rgba(0, 0, 0, .12); }
+.vf .buy .dots button:active { transform: scale(.9); }
+
+/* 10. Cursor */
+.vf .cur {
+  position: fixed; z-index: 100; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px;
+  pointer-events: none; opacity: 0; transition: opacity .3s var(--ease);
+}
+.vf .cur.in { opacity: 1; }
+.vf .cur .ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .95); background: rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, .35);
+  transition: transform .5s var(--ease), background-color .5s var(--ease);
+}
+.vf .cur .dot {
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: #fff; transition: transform .4s var(--ease), opacity .4s var(--ease);
+}
+.vf .cur .t {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 700 10px/1 var(--sans); letter-spacing: .12em; white-space: nowrap;
+  opacity: 0; transform: scale(.4); transition: transform .45s var(--ease), opacity .45s var(--ease);
+}
+.vf .cur .t.try { color: #111; }
+.vf .cur .t.drag { color: #fff; }
+.vf .cur.try .ring { transform: scale(1.5); background: rgba(255, 255, 255, .92); }
+.vf .cur.try .t.try { opacity: 1; transform: scale(1); }
+.vf .cur.try .dot, .vf .cur.drag .dot { transform: scale(0); opacity: 0; }
+.vf .cur.drag .ring { transform: scale(1.2); }
+.vf .cur.drag .t.drag { opacity: 1; transform: scale(1); }
+.vf .cur.btn .ring { transform: scale(.6); }
+.vf .cur.down .ring { transform: scale(1.05); }
+@media (pointer: coarse), (hover: none) { .vf .cur { display: none; } }
+
+.vf .sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.vf :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Phones */
+@media (max-width: 767px) {
+  .vf { --MH: min(62vh, 128vw); --CW: min(30vw, 170px); }
+  .vf .tabs {
+    max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none;
+  }
+  .vf .tabs::-webkit-scrollbar { display: none; }
+  .vf .tabs button { flex: none; height: 32px; padding: 0 13px; font-size: 12px; }
+  .vf .tabs .pill { height: 32px; }
+  .vf .rail { left: 10px; top: auto; bottom: calc(4.6vh + 150px); transform: none; }
+  .vf .rail > * { width: 34px; height: 34px; }
+  .vf .rail svg { width: 17px; height: 17px; }
+  .vf .arw { display: none; }
+  .vf .buy { flex-wrap: wrap; gap: 10px 16px; }
+  .vf .buy .info { flex-basis: calc(100% - 80px); }
+}
