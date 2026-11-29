@@ -22,7 +22,7 @@ async function signInWithMfa(page: Page, email: string, password: string) {
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
 }
 
-test("content editor drafts, previews, publishes and rolls back the store tour", async ({ page, browser }) => {
+test("content editor drafts, previews, publishes and rolls back the hero pictures", async ({ page, browser }) => {
   test.setTimeout(120_000);
   const u = await createTestUser("content_editor");
   created.push(u.id);
@@ -31,24 +31,27 @@ test("content editor drafts, previews, publishes and rolls back the store tour",
   await expect(page.getByRole("heading", { name: "Home store tour" })).toBeVisible();
 
   const scene1 = page.getByRole("form", { name: "Scene 1" });
-  const original = await scene1.getByLabel("Heading").inputValue();
-  const draft = `Welcome ${randomUUID().slice(0, 5)}`;
+  // The hero slider shows pictures only, so the image description (alt text) is what reaches the home page.
+  const alt = scene1.getByLabel("Image description (for screen readers)");
+  const original = await alt.inputValue();
+  const draft = `Store entrance with racks ${randomUUID().slice(0, 5)}`;
 
   // Unsafe links are refused with a clear message.
   await scene1.getByLabel(/Button link/).fill("//evil.example");
   await scene1.getByRole("button", { name: "Save draft" }).click();
   await expect(scene1.getByRole("alert")).toHaveText("Links must be internal paths such as /shop");
   await scene1.getByLabel(/Button link/).fill("/shop");
-  await scene1.getByLabel("Heading").fill(draft);
+  await alt.fill(draft);
   await scene1.getByRole("button", { name: "Save draft" }).click();
   await expect(page.getByRole("form", { name: "Scene 1" }).getByRole("status")).toContainText("Draft saved");
 
   // Draft is visible in preview but not on the live site.
   await page.goto("/admin/content/preview");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(draft);
+  const firstSlide = (p: Page) => p.locator('[data-slide="1"] img');
+  await expect(firstSlide(page)).toHaveAttribute("alt", draft);
   const visitor = await browser.newPage();
   await visitor.goto("/");
-  await expect(visitor.getByRole("heading", { level: 1 })).toHaveText(original);
+  await expect(firstSlide(visitor)).toHaveAttribute("alt", original);
 
   // Publish → live.
   await page.goto("/admin/content");
@@ -58,14 +61,14 @@ test("content editor drafts, previews, publishes and rolls back the store tour",
   await page.getByRole("button", { name: "Publish draft" }).click();
   await expect(page.getByRole("form", { name: "Publish tour" }).getByRole("status")).toContainText("is live");
   await visitor.reload();
-  await expect(visitor.getByRole("heading", { level: 1 })).toHaveText(draft);
+  await expect(firstSlide(visitor)).toHaveAttribute("alt", draft);
 
   // Roll back to the previous version → original heading is live again.
   const versions = page.getByTestId("hero-versions");
   await versions.getByRole("button", { name: `Roll back to version ${liveBefore}`, exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "is live again" })).toBeVisible();
   await visitor.reload();
-  await expect(visitor.getByRole("heading", { level: 1 })).toHaveText(original);
+  await expect(firstSlide(visitor)).toHaveAttribute("alt", original);
   await visitor.close();
 });
 

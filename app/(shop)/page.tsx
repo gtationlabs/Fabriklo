@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ProductCard } from "@/components/shop/product-card";
 import { parseFilters } from "@/lib/catalog/filters";
 import { getFacets, searchProducts } from "@/lib/catalog/queries";
-import { StoreTour } from "@/components/hero/store-tour";
+import { HeroSlider } from "@/components/hero/hero-slider";
+import { buildHeroSlides } from "@/lib/cms/hero-slides";
 import { getPublishedHero } from "@/lib/cms/hero";
 import { GarmentRail } from "@/components/shop/garment-rail";
 import { railGarments } from "@/lib/catalog/rail";
@@ -12,7 +13,6 @@ import { buildDepartments } from "@/lib/catalog/departments";
 import { CustomerReviews } from "@/components/home/customer-reviews";
 import { pickHomeTestimonials } from "@/lib/reviews/testimonials";
 import { getFeaturedReviews } from "@/lib/reviews/queries";
-import { PromoSlider } from "@/components/home/promo-slider";
 import { getLiveSlides } from "@/lib/cms/slides";
 import { VirtualFitArc } from "@/components/tryon/virtualfit-arc";
 
@@ -33,9 +33,11 @@ export default async function HomePage() {
 
   return (
     <>
-      <StoreTour scenes={tour.scenes} settings={tour.settings} />
+      {/* Hero: image-only 3D slider. Admin → Slider banners, else the Content & hero pictures. */}
+      <HeroSlider slides={buildHeroSlides(slides, tour.scenes)} heading={identity.tagline ? `${identity.name}: ${identity.tagline}` : identity.name} />
 
-      <PromoSlider slides={slides} />
+      {/* VirtualFit spatial try-on arc (full screen), straight under the hero. */}
+      <VirtualFitArc />
 
       <GarmentRail
         garments={railGarments(rail.products)}
@@ -71,11 +73,6 @@ export default async function HomePage() {
       </section>
 
       <CustomerReviews reviews={testimonials.reviews} sample={testimonials.sample} />
-
-      {/* VirtualFit spatial try-on arc (full screen); the rail links to the own-photo try-on. */}
-      <div className="mt-16">
-        <VirtualFitArc />
-      </div>
     </>
   );
 }

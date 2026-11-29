@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { StoreTour } from "@/components/hero/store-tour";
+import { HeroSlider } from "@/components/hero/hero-slider";
+import { buildHeroSlides } from "@/lib/cms/hero-slides";
 import { requireStaff } from "@/lib/auth/staff";
 import { getDraftHero } from "@/lib/cms/hero-admin";
 import { getDraftTheme } from "@/lib/theme/service";
 import { themeStyle } from "@/lib/theme/tokens";
 
-export const metadata: Metadata = { title: "Tour preview (draft)", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Hero preview (draft)", robots: { index: false, follow: false } };
 
 export default async function HeroPreviewPage({ searchParams }: PageProps<"/admin/content/preview">) {
   await requireStaff("cms.edit");
@@ -20,11 +21,11 @@ export default async function HeroPreviewPage({ searchParams }: PageProps<"/admi
         Draft preview: not live. Publish from the editor to update the home page.{theme ? " Showing the DRAFT theme colours and fonts." : ""}
       </p>
       {scenes.length ? (
-        <StoreTour scenes={scenes} settings={hero.settings} skipTo="#preview-end" />
+        <HeroSlider slides={buildHeroSlides([], scenes)} heading="Hero preview" />
       ) : (
         <p className="p-10 text-center">No visible scenes in the draft.</p>
       )}
-      <div id="preview-end" tabIndex={-1} className="h-[60vh] p-10 text-center text-muted">End of tour preview.</div>
+      <div id="preview-end" tabIndex={-1} className="h-[60vh] p-10 text-center text-muted">End of hero preview. On the live home page, banners switched on in Admin → Slider take the place of these pictures.</div>
     </div>
   );
 }
