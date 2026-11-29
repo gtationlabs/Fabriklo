@@ -24,6 +24,12 @@ export default async function ContentPage() {
             Edit the draft below, check it in the preview, then publish. The live home page only changes when you publish,
             and every published version can be restored.
           </p>
+          <p className="mt-2 max-w-2xl rounded border border-bronze/40 bg-cream px-3 py-2 text-sm text-espresso" data-testid="hero-slider-note">
+            The home hero is now a picture slider with no text on it. Banners switched on in{" "}
+            <Link href="/admin/slider" className="underline">Slider</Link> are shown first. When none are on, it shows the
+            pictures of the visible scenes below, using each scene&apos;s image description and button link. Headings, text and
+            camera settings are no longer shown on the home page.
+          </p>
         </div>
         <div className="flex gap-2">
           <Link href="/admin/content/theme" className="rounded border border-line bg-white px-4 py-2 text-sm">

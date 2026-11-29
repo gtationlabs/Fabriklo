@@ -2,12 +2,15 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("storefront", () => {
-  test("home renders the owner's first store scene with accessible CTAs", async ({ page }) => {
+  test("home opens on the picture slider with the try-on arc right below it", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: "Step inside the store" })).toBeVisible();
-    const hero = page.locator("section[aria-labelledby=hero-heading] img").first();
-    await expect(hero).toHaveAttribute("src", "/assets/store/store-01.webp");
-    await expect(page.getByRole("link", { name: "Skip store tour" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toBeAttached();
+    const hero = page.getByTestId("hero-slider");
+    await expect(hero.locator('[data-slide="1"] img')).toHaveAttribute("src", /\/assets\/store\/store-01\.webp|site-media/);
+    // Image only: no visible heading or paragraph text on the slides.
+    await expect(hero.locator("[data-slide] :is(h2, h3, p)")).toHaveCount(0);
+    // The VirtualFit try-on section is the very next section after the hero.
+    expect(await hero.evaluate((el) => el.nextElementSibling?.getAttribute("data-testid"))).toBe("virtualfit");
     await expect(page.getByTestId("product-card").first()).toBeVisible();
     // Cast: @axe-core/playwright types track a newer Playwright than the sandbox browser build.
     const axe = await new AxeBuilder({ page: page as unknown as ConstructorParameters<typeof AxeBuilder>[0]["page"] }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();

@@ -1,0 +1,240 @@
+/* Home hero: full-width 3D picture slider. Tuning lives in lib/cms/hero-slides.ts. */
+.hero-slider {
+  --hs-offset: 64px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* clip (not just hidden) so nothing can scroll the section sideways while a face is turned out. */
+  overflow: clip;
+  background: var(--color-espresso);
+  height: clamp(380px, calc(100svh - var(--hs-offset)), 980px);
+  outline: none;
+}
+@media (max-width: 767px) {
+  .hero-slider {
+    height: min(calc(100svh - var(--hs-offset)), 135vw);
+    min-height: 340px;
+  }
+}
+
+.hero-slider__viewport {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+}
+
+.hero-slider__tilt {
+  --hs-rx: 0deg;
+  --hs-ry: 0deg;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--hs-rx)) rotateY(var(--hs-ry)) scale(1.04);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slider__slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.hero-slider__slide[data-current],
+.hero-slider__slide[data-leaving] {
+  visibility: visible;
+}
+.hero-slider__slide[data-current] {
+  z-index: 2;
+}
+.hero-slider__slide[data-leaving] {
+  z-index: 1;
+}
+
+.hero-slider__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero-slider__link:focus-visible {
+  outline: 3px solid var(--color-cream);
+  outline-offset: -6px;
+}
+
+.hero-slider__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  transform-origin: 50% 50%;
+}
+.hero-slider__slide[data-current] .hero-slider__img {
+  animation: hero-slider-kenburns calc(var(--hs-interval) + 1.5s) ease-out forwards;
+}
+.hero-slider[data-paused] .hero-slider__img {
+  animation-play-state: paused;
+}
+@keyframes hero-slider-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(var(--hs-kenburns));
+  }
+}
+
+/* Darkens a face as it turns away, so the 3D turn reads as depth. */
+.hero-slider__shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Soft fade at the bottom so the controls stay readable on any picture. */
+.hero-slider::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 120px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.4), transparent);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-slider__controls {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px 16px;
+  color: #fff;
+  pointer-events: none;
+}
+.hero-slider__controls > * {
+  pointer-events: auto;
+}
+@media (min-width: 640px) {
+  .hero-slider__controls {
+    padding: 0 32px 24px;
+  }
+}
+
+.hero-slider__count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.hero-slider__bar {
+  position: relative;
+  display: block;
+  width: 72px;
+  height: 2px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.35);
+}
+@media (min-width: 640px) {
+  .hero-slider__bar {
+    width: 120px;
+  }
+}
+.hero-slider__fill {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: 0 50%;
+  animation: hero-slider-progress var(--hs-interval) linear forwards;
+}
+.hero-slider[data-paused] .hero-slider__fill {
+  animation-play-state: paused;
+}
+@keyframes hero-slider-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-slider__dots {
+  display: none;
+  align-items: center;
+  gap: 2px;
+}
+@media (min-width: 640px) {
+  .hero-slider__dots {
+    display: flex;
+  }
+}
+.hero-slider__dot {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  min-width: 24px;
+  border-radius: 999px;
+}
+.hero-slider__dot span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+.hero-slider__dot:hover span {
+  background: rgb(255 255 255 / 0.8);
+}
+.hero-slider__dot[aria-current] span {
+  width: 26px;
+  background: #fff;
+}
+
+.hero-slider__buttons {
+  display: flex;
+  gap: 8px;
+}
+.hero-slider__btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+  color: var(--color-espresso);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.hero-slider__btn:hover {
+  background: #fff;
+}
+.hero-slider__btn:active {
+  transform: scale(0.96);
+}
+.hero-slider__btn:focus-visible,
+.hero-slider__dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider__tilt {
+    transform: none;
+    transition: none;
+  }
+  .hero-slider__slide[data-current] .hero-slider__img {
+    animation: none;
+  }
+}
