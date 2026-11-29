@@ -41,9 +41,10 @@ test.describe("storefront pages", () => {
     await expect(page.getByText("Your photo, your control")).toBeVisible();
   });
 
-  test("try-on: the VirtualFit arc steps garments and keeps the photo try-on reachable", async ({ page }) => {
-    await page.goto("/try-on");
+  test("home: the VirtualFit arc steps garments and links to the photo try-on", async ({ page }) => {
+    await page.goto("/");
     const fit = page.getByTestId("virtualfit");
+    await fit.scrollIntoViewIfNeeded();
     await expect(fit).toBeVisible();
     const name = fit.locator(".buy .nm");
     await expect(name).toHaveText("Basic T-shirt", { timeout: 15_000 });
@@ -54,7 +55,6 @@ test.describe("storefront pages", () => {
     await fit.getByRole("button", { name: "XL" }).click();
     await expect(fit.getByRole("button", { name: "XL" })).toHaveAttribute("aria-pressed", "true");
     await expect(fit.getByRole("link", { name: "Try on with your own photo" })).toHaveAttribute("href", "/account/try-on");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI try-on");
   });
 
   test("wishlist: save from a card, see it on the wishlist page, remove it", async ({ page }) => {

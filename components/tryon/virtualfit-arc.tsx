@@ -107,6 +107,9 @@ export function VirtualFitArc({
     let pos = 0;
     let target = 0;
     let intro = reduced ? 1 : 0;
+    // The intro and first scan wait until the section is on screen; frames pause while it is off screen.
+    let started = false;
+    let onScreen = false;
     let sx = 0;
     let sy = 0;
     let psx = 0;
@@ -243,9 +246,10 @@ export function VirtualFitArc({
     const t0 = performance.now();
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
+      if (!onScreen) return;
       const t = (now - t0) / 1000;
       if (!dragging) pos = reduced ? target : pos + (target - pos) * 0.11;
-      intro = reduced ? 1 : Math.min(1, intro + 0.012);
+      if (started) intro = reduced ? 1 : Math.min(1, intro + 0.012);
       const ie = 1 - Math.pow(1 - intro, 3);
       sx += (psx - sx) * 0.06;
       sy += (psy - sy) * 0.06;
@@ -271,7 +275,7 @@ export function VirtualFitArc({
         l.style.transform = `translateY(${((1 - ie) * (60 + 30 * i)).toFixed(2)}px)`;
       });
 
-      if (!dragging && Math.abs(target - pos) < 0.02) {
+      if (started && !dragging && Math.abs(target - pos) < 0.02) {
         const idx = mod(Math.round(target), ITEMS.length);
         if (idx !== shown) tryOn(idx);
       }
@@ -393,8 +397,12 @@ export function VirtualFitArc({
     };
     let inView = true;
     const io = new IntersectionObserver(
-      ([en]) => (inView = en.intersectionRatio > 0.5),
-      { threshold: [0, 0.5, 1] },
+      ([en]) => {
+        onScreen = en.isIntersecting;
+        inView = en.intersectionRatio > 0.5;
+        if (en.intersectionRatio > 0.3) started = true;
+      },
+      { threshold: [0, 0.3, 0.5, 1] },
     );
     io.observe(root);
     const onKey = (e: KeyboardEvent) => {

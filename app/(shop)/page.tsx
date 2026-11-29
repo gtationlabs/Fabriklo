@@ -14,6 +14,7 @@ import { pickHomeTestimonials } from "@/lib/reviews/testimonials";
 import { getFeaturedReviews } from "@/lib/reviews/queries";
 import { PromoSlider } from "@/components/home/promo-slider";
 import { getLiveSlides } from "@/lib/cms/slides";
+import { VirtualFitArc } from "@/components/tryon/virtualfit-arc";
 
 export default async function HomePage() {
   const [tour, featured, newest, facets, rail, identity, slides, featuredReviews] = await Promise.all([
@@ -71,23 +72,10 @@ export default async function HomePage() {
 
       <CustomerReviews reviews={testimonials.reviews} sample={testimonials.sample} />
 
-      <section aria-labelledby="tryon-heading" className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
-        <div className="grid items-center gap-8 overflow-hidden rounded bg-espresso text-cream md:grid-cols-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/store/store-05-1280.webp" alt="Fitting rooms in the store" loading="lazy" className="h-full w-full object-cover" />
-          <div className="p-8">
-            <p className="text-xs uppercase tracking-[0.25em] text-cream/70">AI try-on</p>
-            <h2 id="tryon-heading" className="mt-2 font-display text-3xl font-semibold">Try it on with your own photo</h2>
-            <p className="mt-3 text-cream/80">
-              Preview selected pieces on a photo you upload. It is a visual guide only, not a fit guarantee, and your photo stays private.
-            </p>
-            <Link href="/try-on" className="mt-6 inline-block rounded border border-cream/60 px-5 py-2.5 text-sm font-medium hover:bg-cream hover:text-espresso">
-              How it works
-            </Link>
-          </div>
-        </div>
-      </section>
-      <div aria-hidden className="h-24" />
+      {/* VirtualFit spatial try-on arc (full screen); the rail links to the own-photo try-on. */}
+      <div className="mt-16">
+        <VirtualFitArc />
+      </div>
     </>
   );
 }
