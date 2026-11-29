@@ -5,6 +5,9 @@
  * No 'unsafe-inline' for scripts in production. Third-party origins are added
  * ONLY when the matching integration is configured.
  */
+// Demo imagery for the VirtualFit arc on /try-on.
+import { VIRTUALFIT_IMAGE_HOST } from "@/lib/tryon/virtualfit";
+
 export type CspOptions = {
   nonce: string;
   isDev: boolean;
@@ -25,7 +28,7 @@ export function buildCsp(o: CspOptions): string {
   const supabaseWs = o.supabaseOrigin ? o.supabaseOrigin.replace(/^http/, "ws") : "";
   const scriptHosts = join([o.ga4 && GA4_HOSTS[0], o.pixel && PIXEL_HOSTS[0], o.turnstile && TURNSTILE_HOST]);
   const connectHosts = join([o.supabaseOrigin, supabaseWs, ...(o.ga4 ? GA4_HOSTS : []), ...(o.pixel ? PIXEL_HOSTS : []), o.sentryOrigin, o.turnstile && TURNSTILE_HOST]);
-  const imgHosts = join([o.supabaseOrigin, ...(o.ga4 ? GA4_HOSTS : []), ...(o.pixel ? PIXEL_HOSTS : [])]);
+  const imgHosts = join([o.supabaseOrigin, VIRTUALFIT_IMAGE_HOST, ...(o.ga4 ? GA4_HOSTS : []), ...(o.pixel ? PIXEL_HOSTS : [])]);
   return [
     "default-src 'self'",
     // 'strict-dynamic' makes the host allow-list irrelevant in modern browsers (nonce propagates trust);
