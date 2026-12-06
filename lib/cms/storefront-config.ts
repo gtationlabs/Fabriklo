@@ -22,13 +22,14 @@ export const headerConfigSchema = z.object({
 });
 export type HeaderConfig = z.infer<typeof headerConfigSchema>;
 
-export const HOME_SECTION_IDS = ["virtualfit", "rail", "departments", "featured", "new_arrivals", "reviews"] as const;
+export const HOME_SECTION_IDS = ["virtualfit", "rail", "departments", "colour_drop", "featured", "new_arrivals", "reviews"] as const;
 export type HomeSectionId = (typeof HOME_SECTION_IDS)[number];
 
 export const HOME_SECTION_LABELS: Record<HomeSectionId, { label: string; hint: string }> = {
   virtualfit: { label: "VirtualFit try-on", hint: "The full-screen try-on arc under the hero." },
   rail: { label: "On the rail", hint: "Hanging clothes that turn on hover." },
   departments: { label: "Menswear, Womenswear, Accessories", hint: "Category rows with product cards." },
+  colour_drop: { label: "Colour drop", hint: "One piece in every colour: colour stage, details, colour split and colour index." },
   featured: { label: "Featured", hint: "Eight featured products." },
   new_arrivals: { label: "New arrivals", hint: "The four newest products." },
   reviews: { label: "What customers say", hint: "Customer reviews (samples until three real reviews are featured)." },
@@ -97,6 +98,27 @@ export const STOREFRONT_KEYS = {
   cards: "storefront.cards",
   footer: "storefront.footer",
 } as const;
+
+/**
+ * A home config saved before a section existed: drop unknown ids and add each
+ * missing section (shown) after the one it follows by default, so saved
+ * titles and order survive new sections.
+ */
+export function upgradeHomeConfig(value: unknown): unknown {
+  if (!value || typeof value !== "object" || !Array.isArray((value as { sections?: unknown }).sections)) return value;
+  const known = new Set<string>(HOME_SECTION_IDS);
+  const sections = ((value as { sections: unknown[] }).sections).filter(
+    (s): s is { id: HomeSectionId; visible: boolean } =>
+      !!s && typeof s === "object" && known.has(String((s as { id?: unknown }).id)),
+  );
+  for (const [i, id] of HOME_SECTION_IDS.entries()) {
+    if (sections.some((s) => s.id === id)) continue;
+    const prev = HOME_SECTION_IDS[i - 1];
+    const at = prev ? sections.findIndex((s) => s.id === prev) + 1 : 0;
+    sections.splice(at, 0, { id, visible: true });
+  }
+  return { ...(value as object), sections };
+}
 
 /** A stored value, or the defaults when it is missing or no longer valid. */
 export function readConfig<T>(schema: z.ZodType<T>, value: unknown, fallback: T): T {

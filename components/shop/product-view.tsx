@@ -47,6 +47,7 @@ export function ProductView({
   shares,
   store,
   titleAction,
+  initialColor,
   children,
 }: {
   title: string;
@@ -63,11 +64,13 @@ export function ProductView({
   store: StoreInfo;
   /** Control beside the title (the wishlist heart). */
   titleAction?: ReactNode;
+  /** Colour to open on (e.g. from ?color=); ignored if the product has no such colour. */
+  initialColor?: string;
   /** Extra blocks under the buttons (try-on, details). */
   children?: ReactNode;
 }) {
   const colors = useMemo(() => [...new Map(variants.map((v) => [v.color, v.color_hex])).entries()], [variants]);
-  const [color, setColor] = useState(colors[0]?.[0] ?? "");
+  const [color, setColor] = useState(colors.find(([c]) => c === initialColor)?.[0] ?? colors[0]?.[0] ?? "");
   const hex = colors.find(([c]) => c === color)?.[1] ?? null;
 
   const slidesFor = (c: string, h: string | null): Slide[] => {

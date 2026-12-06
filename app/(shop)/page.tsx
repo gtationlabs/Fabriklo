@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ProductCard } from "@/components/shop/product-card";
 import { parseFilters } from "@/lib/catalog/filters";
-import { getFacets, searchProducts } from "@/lib/catalog/queries";
+import { getFacets, getProductBySlug, searchProducts } from "@/lib/catalog/queries";
 import { HeroSlider, type HeroSocialLink } from "@/components/hero/hero-slider";
 import { buildHeroSlides } from "@/lib/cms/hero-slides";
 import { GarmentRail } from "@/components/shop/garment-rail";
@@ -17,6 +17,9 @@ import { getLiveSlides } from "@/lib/cms/slides";
 import { VirtualFitArc } from "@/components/tryon/virtualfit-arc";
 import { getStorefrontConfig } from "@/lib/cms/storefront-settings";
 import type { HomeSectionId } from "@/lib/cms/storefront-config";
+import { ColourDrop } from "@/components/home/colour-drop/colour-drop";
+import { COLOUR_DROP_COPY, pickColourWays } from "@/lib/catalog/colour-drop";
+import { demoProductCards } from "@/lib/catalog/demo-catalog";
 
 export default async function HomePage() {
   const [featured, newest, facets, rail, identity, slides, featuredReviews, social, { home }] = await Promise.all([
@@ -33,6 +36,7 @@ export default async function HomePage() {
   // The rail query is the 40 featured-first pieces; the department rows group the same cards.
   const departments = buildDepartments(rail.products, facets.categories);
   const testimonials = pickHomeTestimonials(featuredReviews);
+  const colourWays = await loadColourWays(rail.products);
   // "Follow us" icons on the hero, from Admin → Settings → Social profiles (empty ones are hidden).
   const follow: HeroSocialLink[] = [
     { network: "facebook" as const, label: "Facebook", href: social.facebook },
@@ -54,6 +58,8 @@ export default async function HomePage() {
       />
     ),
     departments: <DepartmentRows departments={departments} brand={identity.name} />,
+    // The colour drop: flooding colour stage, detail scroll, colour split and colour index.
+    colour_drop: <ColourDrop ways={colourWays} brand={identity.name} copy={COLOUR_DROP_COPY} />,
     featured: (
       <section id="featured" tabIndex={-1} aria-labelledby="featured-heading" className="scroll-mt-20 outline-none mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex items-end justify-between">
@@ -93,4 +99,17 @@ export default async function HomePage() {
       ))}
     </>
   );
+}
+
+/**
+ * Colourways for the colour drop, with each colour's sellable sizes so the
+ * split view can add straight to the bag. Falls back to the demo catalogue
+ * (link to the product page instead of Add to bag) when nothing is published.
+ */
+async function loadColourWays(products: Awaited<ReturnType<typeof searchProducts>>["products"]) {
+  if (!products.length) return pickColourWays(demoProductCards());
+  const slugs = [...new Set(pickColourWays(products).map((w) => w.slug))];
+  const details = await Promise.all(slugs.map((s) => getProductBySlug(s).catch(() => null)));
+  const variants = new Map(details.filter((d) => d !== null).map((d) => [d.slug, d.variants]));
+  return pickColourWays(products, variants);
 }

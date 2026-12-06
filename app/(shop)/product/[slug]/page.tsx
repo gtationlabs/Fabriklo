@@ -36,8 +36,10 @@ export async function generateMetadata({ params }: PageProps<"/product/[slug]">)
   };
 }
 
-export default async function ProductPage({ params }: PageProps<"/product/[slug]">) {
+export default async function ProductPage({ params, searchParams }: PageProps<"/product/[slug]">) {
   const product = await getProductBySlug((await params).slug);
+  // ?color= opens the page on that colour (links from the home page colour drop).
+  const wantedColor = (await searchParams).color;
   if (!product || product.variants.length === 0) notFound();
 
   const garment = product.media.find((m) => m.is_tryon_garment);
@@ -90,6 +92,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
           code={product.style_code}
           brand={identity.name}
           variants={product.variants}
+          initialColor={typeof wantedColor === "string" ? wantedColor : undefined}
           photos={photos}
           demoArt={demoArt}
           artKind={artKind}
