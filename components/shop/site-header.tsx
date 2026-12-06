@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { Menu, Search, ShoppingBag, UserRound } from "lucide-react";
 import { getCart } from "@/lib/cart/service";
 import { getStoreIdentity } from "@/lib/settings/public";
@@ -66,8 +67,9 @@ export async function SiteHeader() {
           </nav>
         </div>
 
-        <Link href="/" className="justify-self-center text-[18px] font-semibold uppercase tracking-[0.28em] sm:text-[20px]" data-testid="brand-name">
-          {identity.name}
+        <Link href="/" className="flex items-center justify-self-center" data-testid="brand-name">
+          <Logo variant="horizontal" height={48} fluid priority className="h-9 w-auto sm:h-12" />
+          <span className="sr-only">{identity.name}</span>
         </Link>
 
         <div className="flex items-center justify-end gap-0.5 sm:gap-1">

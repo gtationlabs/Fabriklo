@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -106,8 +107,8 @@ export function AdminSidebar({ nav, user }: { nav: NavLink[]; user: ShellUser })
   return (
     <>
       <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-white px-4 py-3 md:hidden print:hidden">
-        <Link href="/admin" className="flex items-center gap-2 font-display text-lg font-semibold tracking-wide text-espresso">
-          FABRIKLO <span className="rounded bg-espresso px-1.5 py-0.5 font-sans text-[10px] font-medium text-cream">Admin</span>
+        <Link href="/admin" className="flex items-center gap-2 text-espresso">
+          <Logo variant="horizontal" height={28} alt="Fabriklo" /> <span className="rounded bg-espresso px-1.5 py-0.5 font-sans text-[10px] font-medium text-cream">Admin</span>
         </Link>
         <button type="button" onClick={() => setDrawer((d) => !d)} aria-expanded={drawer} aria-controls="admin-sidebar" className="rounded p-2 hover:bg-mist">
           {drawer ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
@@ -119,7 +120,7 @@ export function AdminSidebar({ nav, user }: { nav: NavLink[]; user: ShellUser })
         className={`${drawer ? "flex" : "hidden"} fixed inset-x-0 bottom-0 top-[57px] z-20 flex-col border-r border-line bg-white md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 print:hidden`}
       >
         <div className="hidden items-center gap-2 border-b border-line px-6 py-5 md:flex">
-          <Link href="/admin" className="font-display text-xl font-semibold tracking-wide text-espresso">FABRIKLO</Link>
+          <Link href="/admin" className="flex items-center"><Logo variant="horizontal" height={36} alt="Fabriklo" priority /></Link>
           <span className="rounded bg-espresso px-1.5 py-0.5 text-[10px] font-medium text-cream">Admin</span>
         </div>
         <nav aria-label="Admin" className="flex-1 overflow-y-auto px-3 py-4 text-sm">

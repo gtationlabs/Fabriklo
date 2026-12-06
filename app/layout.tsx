@@ -23,6 +23,10 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
     title: { default: `${identity.name} — ${identity.tagline || "Considered clothing"}`, template: `%s | ${identity.name}` },
     description: "Everyday clothing for Bangladesh: tees, shirts, trousers and layers, delivered nationwide.",
+    applicationName: identity.name,
+    // favicon.ico, icon.png, apple-icon.png and opengraph-image.png in app/ are picked up by Next.js file conventions.
+    openGraph: { type: "website", siteName: identity.name, locale: "en_BD" },
+    twitter: { card: "summary_large_image" },
   };
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Logo } from "@/components/brand/logo";
 import { getStoreIdentity } from "@/lib/settings/public";
 import { WelcomeForm } from "./welcome-form";
 
@@ -12,8 +13,8 @@ export default async function StaffWelcomePage({ searchParams }: PageProps<"/adm
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm rounded-lg border border-line bg-white p-8 shadow-sm">
-        <p className="font-display text-2xl font-semibold text-espresso">{identity.name}</p>
-        <h1 className="mt-1 text-sm text-muted">{kind === "invite" ? "Staff invitation" : "Staff password reset"}</h1>
+        <Logo variant="stacked" height={88} alt={identity.name} />
+        <h1 className="mt-4 text-sm text-muted">{kind === "invite" ? "Staff invitation" : "Staff password reset"}</h1>
         <div className="mt-6">
           {token ? (
             <WelcomeForm tokenHash={token} type={kind} />

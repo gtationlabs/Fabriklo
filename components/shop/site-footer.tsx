@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { getStoreContact, getStoreIdentity, getStoreSocial } from "@/lib/settings/public";
 import { NewsletterForm } from "./newsletter-form";
@@ -50,7 +51,9 @@ export async function SiteFooter() {
     <footer className="bg-ink font-catalog text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <p className="text-[20px] font-semibold uppercase tracking-[0.28em]">{identity.name}</p>
+          <Link href="/" className="inline-block" aria-label={`${identity.name} home`}>
+            <Logo variant="stacked" tone="light" height={96} />
+          </Link>
           <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-white/70">
             {(identity.tagline || "Considered clothing for everyday life in Bangladesh").replace(/[.!]?$/, ".")} Prices in BDT, cash on delivery across Bangladesh.
           </p>
