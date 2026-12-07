@@ -19,7 +19,7 @@ export default async function TransfersPage() {
           <h1 className="font-display text-3xl font-semibold text-espresso">Stock transfers</h1>
           <p className="text-sm text-muted">Move stock between warehouses: sent (leaves the source) → received (arrives at the destination).</p>
         </div>
-        {canWrite ? <Link href="/admin/inventory/transfers/new" className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream">New transfer</Link> : null}
+        {canWrite ? <Link href="/admin/inventory/transfers/new" className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream">New transfer</Link> : null}
       </header>
       <div className="overflow-x-auto rounded-lg border border-line bg-white">
         <table className="w-full text-left text-sm" data-testid="transfer-table">

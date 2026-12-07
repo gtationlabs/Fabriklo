@@ -104,7 +104,7 @@ export default async function AdminOverview({ searchParams }: PageProps<"/admin"
       {deniedNote}
 
       {/* Welcome banner + the one filter row (date range scopes everything below). */}
-      <section className="relative overflow-hidden rounded-2xl bg-espresso px-6 py-6 text-cream sm:px-8">
+      <section className="relative overflow-hidden rounded-2xl bg-bronze-strong px-6 py-6 text-cream sm:px-8">
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-bronze/30 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 right-40 size-64 rounded-full bg-wood/40 blur-3xl" />
         <div className="relative flex flex-wrap items-end justify-between gap-6">
@@ -350,7 +350,7 @@ function KpiRow({ s }: { s: DashboardStats }) {
           <>
             <div className="flex items-start justify-between gap-3">
               <dt className="text-sm text-muted">{t.label}</dt>
-              <span className="grid size-9 place-items-center rounded-xl bg-cream text-espresso transition group-hover:bg-espresso group-hover:text-cream">
+              <span className="grid size-9 place-items-center rounded-xl bg-cream text-espresso transition group-hover:bg-bronze-strong group-hover:text-cream">
                 <t.icon className="size-[18px]" aria-hidden="true" />
               </span>
             </div>
@@ -516,7 +516,7 @@ function TopProducts({ sales, periodLabel }: { sales: NonNullable<DashboardStats
         <ol className="space-y-3">
           {sales.top_products.map((p, i) => (
             <li key={p.title} className="flex items-center gap-3">
-              <span className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold ${i === 0 ? "bg-espresso text-cream" : "bg-cream text-espresso"}`}>{i + 1}</span>
+              <span className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold ${i === 0 ? "bg-bronze-strong text-cream" : "bg-cream text-espresso"}`}>{i + 1}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium text-charcoal">{p.title}</span>
                 <span className="block text-xs text-muted">{num.format(p.units)} sold</span>
@@ -665,7 +665,7 @@ function QuickActions({ can }: { can: (p: Permission) => boolean }) {
           <Link
             key={a.label}
             href={a.href}
-            className="group flex items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm text-charcoal transition hover:border-espresso hover:bg-espresso hover:text-cream"
+            className="group flex items-center gap-2 rounded-xl border border-line px-3 py-2.5 text-sm text-charcoal transition hover:border-bronze-strong hover:bg-bronze-strong hover:text-cream"
           >
             <a.icon className="size-4 text-muted transition group-hover:text-cream" aria-hidden="true" />
             {a.label}

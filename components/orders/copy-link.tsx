@@ -24,7 +24,7 @@ export function CopyLink({ url }: { url: string }) {
             setCopied(false);
           }
         }}
-        className="rounded bg-espresso px-3 py-2 text-sm text-cream"
+        className="rounded bg-bronze-strong px-3 py-2 text-sm text-cream"
       >
         {copied ? "Copied" : "Copy link"}
       </button>

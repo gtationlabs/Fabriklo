@@ -89,7 +89,7 @@ export async function SiteFooter() {
         </div>
         {COLUMNS.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/55">{col.title}</h2>
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-bronze">{col.title}</h2>
             <ul className="mt-4 space-y-2.5 text-[13px]">
               {col.links.map(([href, label]) => (
                 <li key={href}>

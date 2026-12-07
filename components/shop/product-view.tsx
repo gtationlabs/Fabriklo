@@ -203,7 +203,7 @@ function Gallery({ title, brand, slides, hex }: { title: string; brand: string; 
             aria-valuenow={index + 1}
           >
             <span
-              className="absolute inset-y-0 left-0 rounded-full bg-ink transition-[left] duration-300"
+              className="absolute inset-y-0 left-0 rounded-full bg-bronze transition-[left] duration-300"
               style={{ width: `${100 / count}%`, left: `${(index * 100) / count}%` }}
             />
           </div>
@@ -367,7 +367,7 @@ function BuyPanel({
                   aria-describedby={out ? `oos-${v.id}` : undefined}
                 />
                 <span
-                  className={`inline-flex h-10 min-w-[62px] items-center justify-center rounded-full px-4 text-[15px] font-medium shadow-[0_2px_6px_rgba(0,0,0,0.08)] transition peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink ${out ? "bg-neutral-100 text-neutral-400 line-through" : "bg-white text-ink hover:bg-neutral-100"}`}
+                  className={`inline-flex h-10 min-w-[62px] items-center justify-center rounded-full px-4 text-[15px] font-medium shadow-[0_2px_6px_rgba(0,0,0,0.08)] transition peer-checked:bg-bronze-strong peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink ${out ? "bg-neutral-100 text-neutral-400 line-through" : "bg-white text-ink hover:bg-neutral-100"}`}
                 >
                   {v.size}
                 </span>
@@ -395,7 +395,7 @@ function BuyPanel({
         type="button"
         onClick={addToBag}
         disabled={busy || pending || soldOut}
-        className="mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-[4px] bg-ink text-[16px] font-medium text-white transition hover:bg-neutral-800 disabled:opacity-60"
+        className="mt-3 flex h-14 w-full items-center justify-center gap-2 rounded-[4px] bg-bronze-strong text-[16px] font-medium text-white transition hover:bg-bronze-deep disabled:opacity-60"
       >
         <ShoppingBag aria-hidden className="h-5 w-5" />
         {busy || pending ? "Adding…" : soldOut ? "Out of stock" : "Add to bag"}
@@ -432,7 +432,7 @@ function FindInStore({ title, code, store }: { title: string; code: string | nul
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="mt-6 flex h-14 w-full items-center justify-center rounded-[4px] border border-ink bg-transparent font-catalog text-[16px] text-ink transition hover:bg-ink hover:text-white"
+        className="mt-6 flex h-14 w-full items-center justify-center rounded-[4px] border border-bronze-strong bg-transparent font-catalog text-[16px] text-bronze-strong transition hover:bg-bronze-strong hover:text-white"
       >
         Find in store
       </button>

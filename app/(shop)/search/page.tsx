@@ -26,7 +26,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
               className="w-full bg-transparent px-3 text-[15px] focus:outline-none"
             />
           </div>
-          <button type="submit" className="h-12 rounded-[4px] bg-ink px-6 text-[14px] font-medium text-white hover:bg-neutral-800">
+          <button type="submit" className="h-12 rounded-[4px] bg-bronze-strong px-6 text-[14px] font-medium text-white hover:bg-bronze-deep">
             Search
           </button>
         </form>

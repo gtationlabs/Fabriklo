@@ -98,7 +98,7 @@ export function MfaFlow({ hasVerifiedFactor }: { hasVerifiedFactor: boolean }) {
           className="w-full rounded border border-line bg-white px-3 py-2 text-center text-lg tracking-[0.4em]"
         />
         {error ? <p role="alert" className="text-sm text-danger">{error}</p> : null}
-        <button type="submit" disabled={busy || !factorId} className="w-full rounded bg-espresso px-4 py-2.5 font-medium text-cream disabled:opacity-60">
+        <button type="submit" disabled={busy || !factorId} className="w-full rounded bg-bronze-strong px-4 py-2.5 font-medium text-cream disabled:opacity-60">
           {busy ? "Verifying…" : "Verify"}
         </button>
       </form>

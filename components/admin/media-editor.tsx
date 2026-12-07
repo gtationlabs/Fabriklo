@@ -45,7 +45,7 @@ function UploadForm({ productId, colours }: { productId: string; colours: Colour
     <form key={state.ok ? state.message : "upload"} action={action} aria-label="Add photos" className="grid gap-3 rounded border border-line bg-white p-4 md:grid-cols-3" encType="multipart/form-data">
       <label className="block text-sm md:col-span-3">
         <span className="font-medium text-espresso">Photos (JPEG, PNG or WebP, up to 8 at a time)</span>
-        <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required className="mt-1 block w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-espresso file:px-3 file:py-1.5 file:text-cream" />
+        <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required className="mt-1 block w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-bronze-strong file:px-3 file:py-1.5 file:text-cream" />
       </label>
       <label className="block text-sm md:col-span-2">
         <span className="font-medium text-espresso">Describe the photos (alt text)</span>
@@ -61,7 +61,7 @@ function UploadForm({ productId, colours }: { productId: string; colours: Colour
         </select>
       </label>
       <div className="flex items-center gap-3 md:col-span-3">
-        <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">
+        <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">
           {pending ? "Uploading…" : "Add photos"}
         </button>
         <FormMessage state={state} />

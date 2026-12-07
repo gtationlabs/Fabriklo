@@ -72,7 +72,7 @@ export default async function AuditPage({ searchParams }: PageProps<"/admin/audi
           <input name="to" type="date" defaultValue={filters.to} className={inputCls} />
         </label>
         <div className="flex gap-2 sm:col-span-3 lg:col-span-6">
-          <button type="submit" className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream">Filter</button>
+          <button type="submit" className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream">Filter</button>
           <Link href="/admin/audit" className="rounded border border-line px-4 py-2 text-sm">Clear</Link>
         </div>
       </form>

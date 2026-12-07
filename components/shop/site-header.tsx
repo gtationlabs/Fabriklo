@@ -62,7 +62,7 @@ export async function SiteHeader() {
           </details>
           <nav aria-label="Primary" className="hidden items-center gap-6 text-[13px] font-semibold lg:flex">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="whitespace-nowrap underline-offset-[6px] hover:underline">
+              <Link key={n.href} href={n.href} className="whitespace-nowrap decoration-bronze decoration-2 underline-offset-[8px] hover:underline">
                 {n.label}
               </Link>
             ))}
@@ -82,7 +82,7 @@ export async function SiteHeader() {
           <Link href="/cart" className="relative flex h-10 w-10 items-center justify-center" aria-label={`Cart, ${cart.item_count} items`}>
             <ShoppingBag aria-hidden className="h-5 w-5" strokeWidth={1.6} />
             {cart.item_count > 0 ? (
-              <span data-testid="cart-count" className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-semibold text-white">
+              <span data-testid="cart-count" className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-bronze px-1 text-[10px] font-semibold text-white">
                 {cart.item_count}
               </span>
             ) : null}

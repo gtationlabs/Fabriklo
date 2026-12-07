@@ -72,7 +72,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
           <input type="hidden" name="view" value={view} />
           <label htmlFor="order-q" className="sr-only">Search orders</label>
           <input id="order-q" name="q" defaultValue={q} placeholder="Order no., phone or name" className="rounded border border-line bg-white px-3 py-2 text-sm" />
-          <button className="rounded bg-espresso px-3 py-2 text-sm text-cream">Search</button>
+          <button className="rounded bg-bronze-strong px-3 py-2 text-sm text-cream">Search</button>
         </form>
       </header>
       <nav aria-label="Order views" className="flex flex-wrap gap-2">
@@ -81,7 +81,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
             key={key}
             href={`/admin/orders?view=${key}`}
             aria-current={key === view ? "page" : undefined}
-            className={`rounded-full border px-3 py-1 text-sm ${key === view ? "border-espresso bg-espresso text-cream" : "border-line bg-white"}`}
+            className={`rounded-full border px-3 py-1 text-sm ${key === view ? "border-bronze-strong bg-bronze-strong text-cream" : "border-line bg-white"}`}
           >
             {v.label}
           </Link>

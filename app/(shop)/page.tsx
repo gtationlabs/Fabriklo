@@ -56,7 +56,7 @@ export default async function HomePage() {
 
       <section id="featured" tabIndex={-1} aria-labelledby="featured-heading" className="scroll-mt-20 outline-none mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex items-end justify-between">
-          <h2 id="featured-heading" className="font-display text-3xl font-semibold text-espresso">Featured</h2>
+          <h2 id="featured-heading" className="brand-title font-display text-3xl font-semibold">Featured</h2>
           <Link href="/shop?sort=featured" className="text-sm text-bronze-strong underline">View all</Link>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
@@ -68,7 +68,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="new-heading" className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
         <div className="flex items-end justify-between">
-          <h2 id="new-heading" className="font-display text-3xl font-semibold text-espresso">New arrivals</h2>
+          <h2 id="new-heading" className="brand-title font-display text-3xl font-semibold">New arrivals</h2>
           <Link href="/collections/new-arrivals" className="text-sm text-bronze-strong underline">View all</Link>
         </div>
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">

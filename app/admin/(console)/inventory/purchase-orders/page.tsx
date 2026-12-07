@@ -25,12 +25,12 @@ export default async function PurchaseOrdersPage({ searchParams }: PageProps<"/a
           <h1 className="font-display text-3xl font-semibold text-espresso">Purchase orders</h1>
           <p className="text-sm text-muted">Stock arrives through a purchase order: ordered → received, each receipt a ledger movement.</p>
         </div>
-        {canWrite ? <Link href="/admin/inventory/purchase-orders/new" className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream">New purchase order</Link> : null}
+        {canWrite ? <Link href="/admin/inventory/purchase-orders/new" className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream">New purchase order</Link> : null}
       </header>
       <nav aria-label="Filter by status" className="flex flex-wrap gap-2 text-sm">
-        <Link href="/admin/inventory/purchase-orders" className={`rounded-full border px-3 py-1 ${!filter ? "border-espresso bg-espresso text-cream" : "border-line"}`}>All</Link>
+        <Link href="/admin/inventory/purchase-orders" className={`rounded-full border px-3 py-1 ${!filter ? "border-bronze-strong bg-bronze-strong text-cream" : "border-line"}`}>All</Link>
         {STATUSES.map((s) => (
-          <Link key={s} href={`/admin/inventory/purchase-orders?status=${s}`} className={`rounded-full border px-3 py-1 ${filter === s ? "border-espresso bg-espresso text-cream" : "border-line"}`}>{LABEL[s]}</Link>
+          <Link key={s} href={`/admin/inventory/purchase-orders?status=${s}`} className={`rounded-full border px-3 py-1 ${filter === s ? "border-bronze-strong bg-bronze-strong text-cream" : "border-line"}`}>{LABEL[s]}</Link>
         ))}
       </nav>
       <div className="overflow-x-auto rounded-lg border border-line bg-white">

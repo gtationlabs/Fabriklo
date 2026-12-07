@@ -38,7 +38,7 @@ export async function AccountShell({ title, current, crumbs, intro, children }: 
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-3 whitespace-nowrap rounded-[4px] border px-3 py-2.5 transition lg:border-0 ${active ? "border-ink bg-ink text-white" : "border-neutral-200 hover:bg-mist"}`}
+                    className={`flex items-center gap-3 whitespace-nowrap rounded-[4px] border px-3 py-2.5 transition lg:border-0 ${active ? "border-bronze-strong bg-bronze-strong text-white" : "border-neutral-200 hover:bg-mist"}`}
                   >
                     <Icon aria-hidden className="h-4 w-4" strokeWidth={1.6} />
                     {label}

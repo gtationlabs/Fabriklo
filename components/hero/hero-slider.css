@@ -123,6 +123,9 @@
   --hb-line: rgb(20 20 20 / 0.45);
 }
 .hero-banner__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -172,15 +175,21 @@
 }
 .hero-banner__cta:hover,
 .hero-banner__cta:focus-visible {
-  background: var(--hb-ink);
-  color: var(--color-ink);
-}
-.hero-banner__slide[data-theme="light"] .hero-banner__cta:hover,
-.hero-banner__slide[data-theme="light"] .hero-banner__cta:focus-visible {
+  border-color: var(--color-bronze-strong);
+  background: var(--color-bronze-strong);
   color: #fff;
 }
 .hero-banner__cta:hover .hero-banner__cta-dash {
   width: 26px;
+}
+
+/* Logo orange tick before the eyebrow. */
+.hero-banner__eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-bronze);
 }
 
 /* Text rises in, one line after another, each time a banner arrives. */
@@ -285,7 +294,7 @@
 .hero-banner__dash-fill {
   position: absolute;
   inset: 0;
-  background: var(--hb-ink);
+  background: var(--color-bronze);
   transform-origin: left;
   animation: hb-fill var(--hs-interval) linear both;
 }

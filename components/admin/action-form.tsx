@@ -41,7 +41,7 @@ export function ActionForm({
   };
   const btn = danger
     ? "rounded-lg border border-danger/40 px-3 py-1.5 text-sm font-medium text-danger hover:bg-danger/5 disabled:opacity-60"
-    : "rounded-lg bg-espresso px-4 py-2 text-sm font-medium text-cream hover:bg-espresso/90 disabled:opacity-60";
+    : "rounded-lg bg-bronze-strong px-4 py-2 text-sm font-medium text-cream hover:bg-bronze-deep disabled:opacity-60";
   return (
     <form onSubmit={onSubmit} aria-label={label} className={compact ? "inline-flex items-center gap-2" : className} data-testid={testId}>
       {children}

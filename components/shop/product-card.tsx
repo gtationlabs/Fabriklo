@@ -61,7 +61,7 @@ export function ProductCard({ product, href }: { product: Card; href?: string })
             href={to}
             aria-label={soldOut ? `View ${product.title} (out of stock)` : `Add ${product.title} to bag (choose a size)`}
             title={soldOut ? "View product" : "Add to bag"}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-white text-ink shadow-sm transition hover:bg-ink hover:text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-white text-ink shadow-sm transition hover:bg-bronze-strong hover:text-white"
           >
             <BagPlus className="h-[18px] w-[18px]" />
           </Link>

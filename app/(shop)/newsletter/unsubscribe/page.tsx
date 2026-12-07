@@ -18,7 +18,7 @@ export default async function NewsletterUnsubscribePage({ searchParams }: PagePr
       <p className="mt-3 text-muted" data-testid="newsletter-unsubscribe-result">
         {ok ? "You won't receive marketing emails from us. Order updates for purchases you make are still sent." : "The unsubscribe link is invalid. Use the link at the bottom of any of our emails."}
       </p>
-      <Link href="/shop" className="mt-8 inline-block rounded bg-espresso px-5 py-3 text-sm font-medium text-cream">Back to the store</Link>
+      <Link href="/shop" className="mt-8 inline-block rounded bg-bronze-strong px-5 py-3 text-sm font-medium text-cream">Back to the store</Link>
     </div></div>
   );
 }

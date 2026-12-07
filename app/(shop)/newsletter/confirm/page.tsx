@@ -18,7 +18,7 @@ export default async function NewsletterConfirmPage({ searchParams }: PageProps<
       <p className="mt-3 text-muted" data-testid="newsletter-confirm-result">
         {ok ? "Thanks for confirming. You can unsubscribe from any email with one click." : "The confirmation link is invalid, already used, or has expired. Subscribe again from the footer to get a new one."}
       </p>
-      <Link href="/shop" className="mt-8 inline-block rounded bg-espresso px-5 py-3 text-sm font-medium text-cream">Continue shopping</Link>
+      <Link href="/shop" className="mt-8 inline-block rounded bg-bronze-strong px-5 py-3 text-sm font-medium text-cream">Continue shopping</Link>
     </div></div>
   );
 }

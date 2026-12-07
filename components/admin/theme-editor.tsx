@@ -105,7 +105,7 @@ export function ThemeEditor({ draft }: { draft: ThemeTokens }) {
         </section>
 
         <div className="flex flex-wrap items-center gap-3">
-          <button type="submit" disabled={pending || !valid.success} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">
+          <button type="submit" disabled={pending || !valid.success} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">
             {pending ? "Saving…" : "Save draft"}
           </button>
           <button type="button" onClick={() => setTokens(draft)} className="rounded border border-line px-4 py-2 text-sm">Reset to saved draft</button>
@@ -165,7 +165,7 @@ export function ThemePublishForm() {
         What changed? (optional)
         <input name="note" maxLength={200} className={inputCls} />
       </label>
-      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream hover:bg-espresso disabled:opacity-60">
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream hover:bg-bronze-deep disabled:opacity-60">
         {pending ? "Publishing…" : "Publish draft theme"}
       </button>
       <div className="w-full"><FormMessage state={state} /></div>

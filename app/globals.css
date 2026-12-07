@@ -1,16 +1,23 @@
 @import "tailwindcss";
 
 /*
- * Design tokens: warm wood, bronze, espresso, charcoal and cream, drawn from the
- * store renders. Admin theme editing will override these via CSS variables.
+ * Design tokens. Neutrals (cream, paper, espresso, charcoal) come from the store
+ * renders; the two brand accents come from the Fabriklo logo's patchwork "F":
+ * "bronze" = logo orange #ef3f37 (highlights, title accents, badges, focus) and
+ * "bronze-strong" = logo teal green #0a624a (buttons, headings, active states).
+ * The token names are kept so the admin theme editor and saved themes still work.
+ * Admin theme editing overrides these via CSS variables.
  */
 :root {
   --color-cream: #f6f0e6;
   --color-paper: #fbf8f3;
   --color-sand: #e7dccb;
   --color-wood: #7a5236;
-  --color-bronze: #9c6b30;
-  --color-bronze-strong: #7c521f;
+  --color-bronze: #ef3f37;
+  --color-bronze-strong: #0a624a;
+  /* Hover / pressed shades, derived so they follow whatever the theme editor sets. */
+  --color-bronze-deep: color-mix(in srgb, var(--color-bronze-strong) 78%, black);
+  --color-bronze-hot: color-mix(in srgb, var(--color-bronze) 85%, black);
   --color-espresso: #2b1d14;
   --color-charcoal: #2e2b28;
   --color-muted: #6b625a;
@@ -36,6 +43,8 @@
   --color-wood: var(--color-wood);
   --color-bronze: var(--color-bronze);
   --color-bronze-strong: var(--color-bronze-strong);
+  --color-bronze-deep: var(--color-bronze-deep);
+  --color-bronze-hot: var(--color-bronze-hot);
   --color-espresso: var(--color-espresso);
   --color-charcoal: var(--color-charcoal);
   --color-muted: var(--color-muted);
@@ -217,8 +226,6 @@ body {
 .catalog-skin {
   --color-espresso: var(--color-ink);
   --color-charcoal: #262626;
-  --color-bronze: var(--color-ink);
-  --color-bronze-strong: var(--color-ink);
   --color-cream: var(--color-mist);
   --color-sand: #e7e7ea;
   --color-line: #e2e2e5;
@@ -236,13 +243,30 @@ body {
   color: #fff;
 }
 .catalog-skin :focus-visible {
-  outline-color: var(--color-ink);
+  outline-color: var(--color-bronze-strong);
+}
+
+/* Section titles in the logo colours: teal heading with a short orange bar. */
+.brand-title {
+  color: var(--color-bronze-strong);
+}
+.brand-title::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  background: var(--color-bronze);
+}
+.brand-title--center::after {
+  margin-inline: auto;
 }
 
 /* Admin dashboard charts: validated series colours + recessive chart chrome. */
 .dash-root {
-  --viz-1: #b06f1c;
-  --viz-2: #2a78d6;
+  --viz-1: #0a624a;
+  --viz-2: #ef3f37;
   --viz-grid: #ececee;
   --viz-crosshair: #a3a3a8;
   --viz-surface: #ffffff;

@@ -51,7 +51,7 @@ export function AddVariantForm({ action, canCost }: { action: Bound; canCost: bo
         </Field>
       ) : null}
       <div className="flex items-end gap-3 md:col-span-4">
-        <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">
+        <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">
           {pending ? "Adding…" : "Add variant"}
         </button>
         <FormMessage state={state} />
@@ -152,7 +152,7 @@ export function VariantRow({
                   Reason (required, audited)
                   <input name="reason" className={inputCls} />
                 </label>
-                <button disabled={adjPending} className="rounded bg-espresso px-3 py-1.5 text-xs text-cream">
+                <button disabled={adjPending} className="rounded bg-bronze-strong px-3 py-1.5 text-xs text-cream">
                   {adjPending ? "Saving…" : "Apply"}
                 </button>
                 <FormMessage state={{ ...adj, message: adj.message ?? (Object.values(adj.errors)[0] || null) }} />

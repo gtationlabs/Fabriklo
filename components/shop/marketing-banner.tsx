@@ -14,7 +14,7 @@ export async function MarketingBanner() {
   if (b.ends_at && Date.parse(b.ends_at) < now) return null;
   const href = b.href && /^\/[^\s]*$/.test(b.href) ? b.href : null;
   return (
-    <div className="bg-bronze text-center text-sm text-cream" data-testid="marketing-banner">
+    <div className="bg-bronze-strong text-center text-sm text-white" data-testid="marketing-banner">
       <div className="mx-auto max-w-7xl px-4 py-2">{href ? <Link href={href} className="underline-offset-4 hover:underline">{b.text}</Link> : b.text}</div>
     </div>
   );

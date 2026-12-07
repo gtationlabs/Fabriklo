@@ -35,7 +35,7 @@ export function InviteForm({ roles, canAssignSuper }: { roles: RoleOption[]; can
         A new email gets an invitation link that you send yourself (nothing is emailed from here). An existing account is simply given the role.
         Every member must set up an authenticator app before they can use the admin.
       </p>
-      <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">
         {pending ? "Working…" : "Add staff member"}
       </button>
       <FormMessage state={state} />

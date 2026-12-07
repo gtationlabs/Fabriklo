@@ -30,7 +30,7 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
           <p className="text-sm text-muted">{rows.length} shown</p>
         </div>
         {staff.permissions.includes("products.write") ? (
-          <Link href="/admin/products/new" className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream">
+          <Link href="/admin/products/new" className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream">
             New product
           </Link>
         ) : null}

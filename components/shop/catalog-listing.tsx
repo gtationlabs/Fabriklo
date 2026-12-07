@@ -37,7 +37,7 @@ function PanelActions({ clearHref }: { clearHref: string }) {
       <Link href={clearHref} className="text-[12px] text-neutral-600 underline underline-offset-2">
         Clear
       </Link>
-      <button type="submit" className="rounded-[4px] bg-ink px-4 py-1.5 text-[12px] font-medium text-white hover:bg-neutral-700">
+      <button type="submit" className="rounded-[4px] bg-bronze-strong px-4 py-1.5 text-[12px] font-medium text-white hover:bg-bronze-deep">
         Apply
       </button>
     </div>
@@ -101,7 +101,7 @@ export async function CatalogListing({
             const active = n.href === basePath;
             return (
               <li key={n.href} className="shrink-0">
-                <Link href={n.href} aria-current={active ? "page" : undefined} className={`underline-offset-[6px] hover:underline ${active ? "underline" : ""}`}>
+                <Link href={n.href} aria-current={active ? "page" : undefined} className={`decoration-bronze decoration-2 underline-offset-[8px] hover:underline ${active ? "font-semibold text-bronze-strong underline" : ""}`}>
                   {n.label}
                 </Link>
               </li>
@@ -119,7 +119,7 @@ export async function CatalogListing({
                   <Link
                     href={p.href}
                     aria-current={p.active ? "true" : undefined}
-                    className={`block rounded-full px-3.5 py-1.5 transition ${p.active ? "bg-ink font-semibold text-white ring-2 ring-ink ring-offset-2 ring-offset-white" : "hover:bg-neutral-100"}`}
+                    className={`block rounded-full px-3.5 py-1.5 transition ${p.active ? "bg-bronze-strong font-semibold text-white ring-2 ring-bronze-strong ring-offset-2 ring-offset-white" : "hover:bg-neutral-100"}`}
                   >
                     {p.label}
                   </Link>
@@ -177,7 +177,7 @@ export async function CatalogListing({
                     {facets.sizes.map((s) => (
                       <label key={s} className="cursor-pointer">
                         <input type="checkbox" name="size" value={s} defaultChecked={filters.sizes.includes(s)} className="peer sr-only" />
-                        <span className="inline-block min-w-10 rounded-[4px] border border-neutral-300 px-2 py-1.5 text-center peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-ink">
+                        <span className="inline-block min-w-10 rounded-[4px] border border-neutral-300 px-2 py-1.5 text-center peer-checked:border-bronze-strong peer-checked:bg-bronze-strong peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-ink">
                           {s}
                         </span>
                       </label>
@@ -187,7 +187,7 @@ export async function CatalogListing({
                 <PanelActions clearHref={href({ sizes: [] })} />
               </Dropdown>
 
-              <Dropdown label={<>Price{priceSet ? <span aria-label="(set)" className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-ink" /> : null}</>} align="right">
+              <Dropdown label={<>Price{priceSet ? <span aria-label="(set)" className="ml-1 inline-block h-1.5 w-1.5 rounded-full bg-bronze" /> : null}</>} align="right">
                 <fieldset>
                   <legend className="mb-3 font-semibold">Price (BDT)</legend>
                   <div className="flex items-center gap-2">
@@ -235,7 +235,7 @@ export async function CatalogListing({
       </StickyBar>
 
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6">
-        <p className="rounded-[3px] bg-ink px-4 py-2.5 text-center text-[13px] font-semibold text-white" data-testid="listing-promo">
+        <p className="rounded-[3px] bg-bronze-strong px-4 py-2.5 text-center text-[13px] font-semibold text-white" data-testid="listing-promo">
           {LISTING_PROMO}
         </p>
 

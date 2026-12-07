@@ -66,7 +66,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           case "cta":
             return (
               <p key={i}>
-                <Link href={b.href} className="inline-block rounded bg-espresso px-5 py-2.5 font-medium text-cream hover:bg-charcoal">{b.label}</Link>
+                <Link href={b.href} className="inline-block rounded bg-bronze-strong px-5 py-2.5 font-medium text-cream hover:bg-bronze-deep">{b.label}</Link>
               </p>
             );
           case "image":

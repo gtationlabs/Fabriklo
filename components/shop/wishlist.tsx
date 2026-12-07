@@ -82,7 +82,7 @@ export function WishlistLink({ className = "" }: { className?: string }) {
     <Link href="/wishlist" className={`relative flex h-10 w-10 items-center justify-center ${className}`} aria-label={`Wishlist, ${list.length} saved`}>
       <Heart aria-hidden className="h-5 w-5" strokeWidth={1.6} />
       {list.length > 0 ? (
-        <span data-testid="wishlist-count" className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-semibold text-white">
+        <span data-testid="wishlist-count" className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-bronze px-1 text-[10px] font-semibold text-white">
           {list.length}
         </span>
       ) : null}

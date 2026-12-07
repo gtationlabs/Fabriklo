@@ -138,7 +138,7 @@ export function TryonPanel({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={`${id}-h`} className="font-semibold text-espresso">See it on you</h2>
         {!open ? (
-          <button type="button" onClick={() => setOpen(true)} className="rounded border border-espresso px-4 py-2 text-sm font-medium text-espresso hover:bg-espresso hover:text-cream">
+          <button type="button" onClick={() => setOpen(true)} className="rounded border border-bronze-strong px-4 py-2 text-sm font-medium text-bronze-strong hover:bg-bronze-strong hover:text-cream">
             Try it on with your photo
           </button>
         ) : null}
@@ -175,7 +175,7 @@ export function TryonPanel({
                 accept={ACCEPT}
                 disabled={busy}
                 onChange={(e) => pick(e.target.files?.[0] ?? null)}
-                className="mt-1 block w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-espresso file:px-3 file:py-2 file:text-cream"
+                className="mt-1 block w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-bronze-strong file:px-3 file:py-2 file:text-cream"
               />
             </div>
           </div>
@@ -196,7 +196,7 @@ export function TryonPanel({
           </label>
           {error ? <p role="alert" className="rounded border border-danger/30 bg-danger/5 p-2 text-danger">{error}</p> : null}
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={start} disabled={!file || !consent || busy} className="rounded bg-espresso px-5 py-2.5 font-medium text-cream disabled:opacity-50">
+            <button type="button" onClick={start} disabled={!file || !consent || busy} className="rounded bg-bronze-strong px-5 py-2.5 font-medium text-cream disabled:opacity-50">
               {phase === "uploading" ? "Uploading…" : phase === "queued" ? "Queued…" : phase === "processing" ? "Generating…" : phase === "failed" ? "Try again" : "Generate try-on"}
             </button>
             <span className="text-xs text-muted" aria-live="polite" data-testid="tryon-status">
@@ -209,8 +209,8 @@ export function TryonPanel({
       {phase === "completed" && job?.output_url ? (
         <div className="mt-4 space-y-3" data-testid="tryon-result">
           <div className="flex gap-2" role="group" aria-label="Before and after">
-            <button type="button" onClick={() => setView("after")} aria-pressed={view === "after"} className={`rounded px-3 py-1 text-sm ${view === "after" ? "bg-espresso text-cream" : "border border-line bg-white"}`}>After</button>
-            <button type="button" onClick={() => setView("before")} aria-pressed={view === "before"} className={`rounded px-3 py-1 text-sm ${view === "before" ? "bg-espresso text-cream" : "border border-line bg-white"}`}>Before</button>
+            <button type="button" onClick={() => setView("after")} aria-pressed={view === "after"} className={`rounded px-3 py-1 text-sm ${view === "after" ? "bg-bronze-strong text-cream" : "border border-line bg-white"}`}>After</button>
+            <button type="button" onClick={() => setView("before")} aria-pressed={view === "before"} className={`rounded px-3 py-1 text-sm ${view === "before" ? "bg-bronze-strong text-cream" : "border border-line bg-white"}`}>Before</button>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL */}
           <img src={view === "after" ? job.output_url : (job.input_url ?? job.output_url)} alt={view === "after" ? `Try-on result for ${productTitle}` : "Your original photo"} className="max-h-[32rem] rounded border border-line object-contain" />

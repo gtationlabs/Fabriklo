@@ -22,7 +22,7 @@ export default async function CouponsPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h1 className="font-display text-2xl font-semibold text-espresso">Coupons &amp; automatic discounts</h1>
-        {canManage ? <Link href="/admin/marketing/coupons/new" className="rounded bg-espresso px-4 py-2 text-sm text-cream">New promotion</Link> : null}
+        {canManage ? <Link href="/admin/marketing/coupons/new" className="rounded bg-bronze-strong px-4 py-2 text-sm text-cream">New promotion</Link> : null}
       </div>
       <p className="text-xs text-muted">Discounts are calculated and committed in the database at checkout. A coupon is considered before automatic discounts; non-stackable promotions win by priority, then creation order.</p>
       <table className="w-full text-sm" data-testid="promotions-table">

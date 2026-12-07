@@ -32,7 +32,7 @@ export function IdentityForm({ identity }: { identity: { name: string; tagline: 
           <span className="text-xs text-muted">Currency is fixed to BDT.</span>
         </label>
       </div>
-      <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">Save identity</button>
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">Save identity</button>
       <FormMessage state={state} />
     </form>
   );
@@ -50,7 +50,7 @@ export function ContactForm({ contact }: { contact: { email: string; phone: stri
         <label className="text-sm"><span className="block font-medium">Opening hours</span><input name="hours" maxLength={120} defaultValue={v.hours} className={inputCls} /></label>
         <label className="text-sm"><span className="block font-medium">Note (internal)</span><input name="note" maxLength={200} defaultValue={v.note} className={inputCls} /></label>
       </div>
-      <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">Save contact</button>
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">Save contact</button>
       <FormMessage state={state} />
     </form>
   );
@@ -66,7 +66,7 @@ export function CodForm({ cod }: { cod: { enabled: boolean; max_order_minor: num
         <input name="max_order_taka" inputMode="decimal" required defaultValue={state.values?.max_order_taka ?? taka(cod.max_order_minor)} className={inputCls} />
         <span className="text-xs text-muted">Orders above this must be paid online. Stored as an integer in poisha.</span>
       </label>
-      <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">Save cash on delivery</button>
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">Save cash on delivery</button>
       <FormMessage state={state} />
     </form>
   );
@@ -82,7 +82,7 @@ export function OnlineForm({ online }: { online: { enabled: boolean; hold_minute
         <input name="hold_minutes" type="number" min={5} max={120} required defaultValue={state.values?.hold_minutes ?? online.hold_minutes} className={inputCls} />
       </label>
       <p className="text-xs text-muted">Gateway credentials live in the server secret store (see .env.example), never here.</p>
-      <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">Save online payment</button>
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">Save online payment</button>
       <FormMessage state={state} />
     </form>
   );
@@ -172,7 +172,7 @@ export function ZoneForm({ zone, takenDistricts }: { zone: ZoneRow | null; taken
           ))}
         </div>
       </details>
-      <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">{zone ? "Save zone" : "Create zone"}</button>
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">{zone ? "Save zone" : "Create zone"}</button>
       <FormMessage state={state} />
     </form>
   );

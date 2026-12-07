@@ -74,7 +74,7 @@ export function Toggle({ label, name, defaultChecked, hint }: { label: string; n
         {hint ? <span className="block text-xs text-muted">{hint}</span> : null}
       </span>
       <input type="checkbox" name={name} defaultChecked={defaultChecked} className="peer sr-only" />
-      <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-sand transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-espresso peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-espresso/40" />
+      <span aria-hidden className="relative h-6 w-11 shrink-0 rounded-full bg-sand transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-bronze-strong peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-espresso/40" />
     </label>
   );
 }
@@ -96,7 +96,7 @@ export function EmptyState({ children }: { children: React.ReactNode }) {
 
 export function ButtonLink({ href, children, variant = "primary" }: { href: string; children: React.ReactNode; variant?: "primary" | "secondary" }) {
   return (
-    <Link href={href} className={variant === "primary" ? "rounded-lg bg-espresso px-4 py-2 text-sm font-medium text-cream hover:bg-espresso/90" : "rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-espresso hover:bg-mist"}>
+    <Link href={href} className={variant === "primary" ? "rounded-lg bg-bronze-strong px-4 py-2 text-sm font-medium text-cream hover:bg-bronze-deep" : "rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-espresso hover:bg-mist"}>
       {children}
     </Link>
   );

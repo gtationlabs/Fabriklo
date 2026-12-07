@@ -104,7 +104,7 @@ export function ProductForm({
         <input type="checkbox" name="featured" defaultChecked={product?.featured} className="accent-bronze" /> Featured on homepage
       </label>
       <div className="flex items-center gap-4">
-        <button type="submit" disabled={pending} className="rounded bg-espresso px-5 py-2.5 text-sm font-medium text-cream disabled:opacity-60">
+        <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-5 py-2.5 text-sm font-medium text-cream disabled:opacity-60">
           {pending ? "Saving…" : mode === "create" ? "Create draft" : "Save product"}
         </button>
         <FormMessage state={state} />

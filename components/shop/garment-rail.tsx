@@ -79,7 +79,7 @@ export function GarmentRail({
     <section aria-labelledby="rail-heading" className="relative overflow-hidden bg-paper pt-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 id="rail-heading" className="flex items-center justify-center gap-4 text-[11px] uppercase tracking-[0.2em]">
-          <span className="text-charcoal">On the rail</span>
+          <span className="font-semibold text-bronze-strong">On the rail</span>
           <span aria-hidden className="h-4 w-px bg-line" />
           <span className="text-muted">
             {brand} / {place}

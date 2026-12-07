@@ -136,7 +136,7 @@ export function AdminSidebar({ nav, user }: { nav: NavLink[]; user: ShellUser })
                       <Link
                         href={item.href}
                         aria-current={active ? "page" : undefined}
-                        className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-colors ${active ? "bg-espresso font-medium text-cream" : "text-charcoal/80 hover:bg-mist hover:text-espresso"}`}
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2 transition-colors ${active ? "bg-bronze-strong font-medium text-cream" : "text-charcoal/80 hover:bg-mist hover:text-espresso"}`}
                       >
                         <Icon className="size-[18px] shrink-0" aria-hidden />
                         <span className="flex-1">{item.label}</span>

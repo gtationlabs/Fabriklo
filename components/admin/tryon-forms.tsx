@@ -31,7 +31,7 @@ export function LimitsForm({ limits }: { limits: Limits }) {
         {num("max_attempts", "Attempts per job", "retries on provider errors")}
       </div>
       <FormMessage state={state} />
-      <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm text-cream disabled:opacity-60">Save limits</button>
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm text-cream disabled:opacity-60">Save limits</button>
     </form>
   );
 }
@@ -47,14 +47,14 @@ export function GarmentForm({ productId, current }: { productId: string; current
       )}
       <label className="block">
         <span className="font-medium text-espresso">Garment photo (flat-lay or on a model, plain background)</span>
-        <input name="garment" type="file" accept="image/jpeg,image/png,image/webp" required className="mt-1 block w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-espresso file:px-3 file:py-1.5 file:text-cream" />
+        <input name="garment" type="file" accept="image/jpeg,image/png,image/webp" required className="mt-1 block w-full text-sm file:mr-3 file:rounded file:border-0 file:bg-bronze-strong file:px-3 file:py-1.5 file:text-cream" />
       </label>
       <label className="block">
         <span className="font-medium text-espresso">Alt text</span>
         <input name="alt" defaultValue={current?.alt ?? ""} minLength={3} maxLength={200} required className={`mt-1 ${inputCls}`} />
       </label>
       <FormMessage state={state} />
-      <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-cream disabled:opacity-60">
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-cream disabled:opacity-60">
         {pending ? "Uploading…" : "Save garment photo and enable try-on"}
       </button>
       <p className="text-xs text-muted">Uploads go to the public product-media bucket (the photo is shown to the AI provider and may be shown on the product page). Only upload photos you have the rights to.</p>
