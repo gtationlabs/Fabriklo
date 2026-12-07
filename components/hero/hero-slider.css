@@ -1,167 +1,298 @@
-/* Home hero: full-width 3D picture slider. Tuning lives in lib/cms/hero-slides.ts. */
-.hero-slider {
-  --hs-offset: 64px;
+/* Home hero: full-screen banner slider. Tuning lives in lib/cms/hero-slides.ts. */
+.hero-banner {
+  --hb-header: 64px;
+  --hb-ink: #fff;
+  --hb-ink-soft: rgb(255 255 255 / 0.55);
+  --hb-line: rgb(255 255 255 / 0.55);
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  /* clip (not just hidden) so nothing can scroll the section sideways while a face is turned out. */
   overflow: clip;
-  background: var(--color-espresso);
-  height: clamp(380px, calc(100svh - var(--hs-offset)), 980px);
+  background: var(--color-ink);
+  color: var(--hb-ink);
+  font-family: var(--font-catalog, inherit);
+  /* Slide up under the transparent site header so the photo fills the whole screen. */
+  margin-top: calc(-1 * var(--hb-header));
+  height: max(560px, 100svh);
+  max-height: 1100px;
   outline: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+.hero-banner[data-theme="light"] {
+  --hb-ink: var(--color-ink);
+  --hb-ink-soft: rgb(20 20 20 / 0.55);
+  --hb-line: rgb(20 20 20 / 0.45);
+}
+@media (min-width: 1024px) {
+  .hero-banner {
+    --hb-header: 80px;
+  }
 }
 @media (max-width: 767px) {
-  .hero-slider {
-    height: min(calc(100svh - var(--hs-offset)), 135vw);
-    min-height: 340px;
+  .hero-banner {
+    height: max(560px, 100svh);
   }
 }
 
-.hero-slider__viewport {
+/* ---- Slides: stacked, cross-fade ------------------------------------------------ */
+.hero-banner__slides,
+.hero-banner__slide,
+.hero-banner__media {
   position: absolute;
   inset: 0;
-  overflow: clip;
-  perspective: 1800px;
-  perspective-origin: 50% 50%;
-  touch-action: pan-y;
 }
-
-.hero-slider__tilt {
-  --hs-rx: 0deg;
-  --hs-ry: 0deg;
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--hs-rx)) rotateY(var(--hs-ry)) scale(1.04);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-slider__slide {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
+.hero-banner__slide {
+  opacity: 0;
   visibility: hidden;
-  backface-visibility: hidden;
-  transform-style: preserve-3d;
-  will-change: transform;
+  transition:
+    opacity var(--hs-fade) cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear var(--hs-fade);
 }
-.hero-slider__slide[data-current],
-.hero-slider__slide[data-leaving] {
-  visibility: visible;
-}
-.hero-slider__slide[data-current] {
-  z-index: 2;
-}
-.hero-slider__slide[data-leaving] {
+.hero-banner__slide[data-current] {
   z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--hs-fade) cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s;
 }
-
-.hero-slider__link {
-  display: block;
-  width: 100%;
-  height: 100%;
+.hero-banner__media {
+  overflow: hidden;
 }
-.hero-slider__link:focus-visible {
-  outline: 3px solid var(--color-cream);
-  outline-offset: -6px;
-}
-
-.hero-slider__img {
-  position: absolute;
-  inset: 0;
+.hero-banner__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  user-select: none;
-  transform-origin: 50% 50%;
+  object-position: var(--hb-focus, 50% 35%);
+  transform: scale(1);
+  transform-origin: 60% 40%;
 }
-.hero-slider__slide[data-current] .hero-slider__img {
-  animation: hero-slider-kenburns calc(var(--hs-interval) + 1.5s) ease-out forwards;
+.hero-banner__slide[data-current] .hero-banner__img {
+  animation: hb-zoom calc(var(--hs-interval) + var(--hs-fade) * 2) ease-out both;
 }
-.hero-slider[data-paused] .hero-slider__img {
-  animation-play-state: paused;
-}
-@keyframes hero-slider-kenburns {
+@keyframes hb-zoom {
   from {
-    transform: scale(1);
-  }
-  to {
     transform: scale(var(--hs-kenburns));
   }
+  to {
+    transform: scale(1);
+  }
 }
-
-/* Darkens a face as it turns away, so the 3D turn reads as depth. */
-.hero-slider__shade {
-  position: absolute;
-  inset: 0;
-  background: #000;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Soft fade at the bottom so the controls stay readable on any picture. */
-.hero-slider::after {
+/* Soft shade at the top (header legibility) and bottom (controls). */
+.hero-banner__media::after {
   content: "";
   position: absolute;
-  inset: auto 0 0 0;
-  height: 120px;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.4), transparent);
+  inset: 0;
   pointer-events: none;
-  z-index: 3;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.32), transparent 22%),
+    linear-gradient(to top, rgb(0 0 0 / 0.28), transparent 26%);
+}
+.hero-banner__slide[data-theme="light"] .hero-banner__media::after {
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.22), transparent 20%),
+    linear-gradient(to top, rgb(255 255 255 / 0.2), transparent 26%);
 }
 
-.hero-slider__controls {
+/* ---- Frosted glass panel over the left quarter ---------------------------------- */
+.hero-banner__glass {
   position: absolute;
-  inset: auto 0 0 0;
-  z-index: 4;
-  display: flex;
+  inset: 0 auto 0 0;
+  width: 25%;
+  background: rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.12);
+}
+.hero-banner__slide[data-theme="light"] .hero-banner__glass {
+  background: rgb(255 255 255 / 0.28);
+}
+
+/* ---- Text: eyebrow, title, outlined button -------------------------------------- */
+.hero-banner__content {
+  position: absolute;
+  z-index: 2;
+  left: 14.6%;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-46%);
+  color: var(--hb-ink);
+}
+.hero-banner__slide[data-theme="light"] .hero-banner__content {
+  --hb-ink: var(--color-ink);
+  --hb-line: rgb(20 20 20 / 0.45);
+}
+.hero-banner__eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.18);
+}
+.hero-banner__title {
+  margin-top: 0.42em;
+  max-width: 9.5em;
+  font-size: clamp(40px, 3.45vw + 6px, 72px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  text-shadow: 0 2px 22px rgb(0 0 0 / 0.16);
+}
+.hero-banner__subtitle {
+  margin-top: 0.9rem;
+  max-width: 30rem;
+  font-size: 15px;
+  line-height: 1.55;
+  opacity: 0.9;
+}
+.hero-banner__cta {
+  margin-top: clamp(40px, 4.4vw, 64px);
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  padding: 0 16px 16px;
+  height: 40px;
+  padding: 0 22px;
+  border: 1px solid var(--hb-ink);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--hb-ink);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.hero-banner__cta-dash {
+  display: block;
+  width: 16px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-banner__cta:hover,
+.hero-banner__cta:focus-visible {
+  background: var(--hb-ink);
+  color: var(--color-ink);
+}
+.hero-banner__slide[data-theme="light"] .hero-banner__cta:hover,
+.hero-banner__slide[data-theme="light"] .hero-banner__cta:focus-visible {
   color: #fff;
-  pointer-events: none;
 }
-.hero-slider__controls > * {
-  pointer-events: auto;
+.hero-banner__cta:hover .hero-banner__cta-dash {
+  width: 26px;
 }
-@media (min-width: 640px) {
-  .hero-slider__controls {
-    padding: 0 32px 24px;
+
+/* Text rises in, one line after another, each time a banner arrives. */
+.hero-banner__content > * {
+  opacity: 0;
+  transform: translateY(26px);
+}
+.hero-banner__slide[data-current] .hero-banner__content > * {
+  animation: hb-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-banner__slide[data-current] .hero-banner__content > :nth-child(1) {
+  animation-delay: 0.35s;
+}
+.hero-banner__slide[data-current] .hero-banner__content > :nth-child(2) {
+  animation-delay: 0.5s;
+}
+.hero-banner__slide[data-current] .hero-banner__content > :nth-child(3) {
+  animation-delay: 0.65s;
+}
+.hero-banner__slide[data-current] .hero-banner__content > :nth-child(4) {
+  animation-delay: 0.8s;
+}
+@keyframes hb-rise {
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.hero-slider__count {
+/* ---- Outlined arrow pills at both edges ----------------------------------------- */
+.hero-banner__arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  justify-content: center;
+  width: 120px;
+  height: 50px;
+  margin-top: -25px;
+  border: 1px solid var(--hb-line);
+  border-radius: 999px;
+  color: var(--hb-ink);
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    color 0.25s;
 }
-.hero-slider__bar {
+.hero-banner__arrow--prev {
+  left: 26px;
+}
+.hero-banner__arrow--next {
+  right: 26px;
+}
+.hero-banner__arrow:hover,
+.hero-banner__arrow:focus-visible {
+  border-color: var(--hb-ink);
+  background: rgb(255 255 255 / 0.12);
+}
+.hero-banner__arrow svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-banner__arrow--prev:hover svg {
+  transform: translateX(-5px) scaleX(-1);
+}
+.hero-banner__arrow--next:hover svg {
+  transform: translateX(5px);
+}
+
+/* ---- Dash indicators, bottom centre --------------------------------------------- */
+.hero-banner__dashes {
+  position: absolute;
+  z-index: 3;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+}
+.hero-banner__dash {
+  display: flex;
+  align-items: center;
+  width: 44px;
+  height: 28px;
+}
+.hero-banner__dash-track {
   position: relative;
   display: block;
-  width: 72px;
+  width: 100%;
   height: 2px;
   overflow: hidden;
-  background: rgb(255 255 255 / 0.35);
+  background: var(--hb-ink-soft);
+  transition: background-color 0.3s;
 }
-@media (min-width: 640px) {
-  .hero-slider__bar {
-    width: 120px;
-  }
+.hero-banner__dash:hover .hero-banner__dash-track,
+.hero-banner__dash[aria-current="true"] .hero-banner__dash-track {
+  background: var(--hb-ink);
 }
-.hero-slider__fill {
+.hero-banner:not([data-paused]) .hero-banner__dash[aria-current="true"] .hero-banner__dash-track {
+  background: var(--hb-ink-soft);
+}
+.hero-banner__dash-fill {
   position: absolute;
   inset: 0;
-  background: #fff;
-  transform-origin: 0 50%;
-  animation: hero-slider-progress var(--hs-interval) linear forwards;
+  background: var(--hb-ink);
+  transform-origin: left;
+  animation: hb-fill var(--hs-interval) linear both;
 }
-.hero-slider[data-paused] .hero-slider__fill {
+.hero-banner[data-paused] .hero-banner__dash-fill {
   animation-play-state: paused;
 }
-@keyframes hero-slider-progress {
+@keyframes hb-fill {
   from {
     transform: scaleX(0);
   }
@@ -170,71 +301,177 @@
   }
 }
 
-.hero-slider__dots {
-  display: none;
+/* ---- Follow us, bottom left ----------------------------------------------------- */
+.hero-banner__follow {
+  position: absolute;
+  z-index: 3;
+  left: 12.85%;
+  bottom: 40px;
+  display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 30px;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--hb-ink);
 }
-@media (min-width: 640px) {
-  .hero-slider__dots {
-    display: flex;
-  }
+.hero-banner__follow ul {
+  display: flex;
+  gap: 4px;
 }
-.hero-slider__dot {
-  display: grid;
-  place-items: center;
-  height: 28px;
-  min-width: 24px;
-  border-radius: 999px;
+.hero-banner__follow a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  opacity: 0.95;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
 }
-.hero-slider__dot span {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.5);
-  transition: width 0.3s ease, background-color 0.3s ease;
-}
-.hero-slider__dot:hover span {
-  background: rgb(255 255 255 / 0.8);
-}
-.hero-slider__dot[aria-current] span {
-  width: 26px;
-  background: #fff;
+.hero-banner__follow a:hover,
+.hero-banner__follow a:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
-.hero-slider__buttons {
+/* ---- Vertical "Scroll" cue, bottom right ---------------------------------------- */
+.hero-banner__scroll {
+  position: absolute;
+  z-index: 3;
+  right: 13.4%;
+  bottom: 36px;
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hb-ink);
 }
-.hero-slider__btn {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.85);
-  color: var(--color-espresso);
-  transition: background-color 0.2s ease, transform 0.15s ease;
+.hero-banner__scroll > span:first-child {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
-.hero-slider__btn:hover {
-  background: #fff;
+.hero-banner__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 22px;
+  overflow: hidden;
+  background: var(--hb-ink-soft);
 }
-.hero-slider__btn:active {
-  transform: scale(0.96);
+.hero-banner__scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hb-ink);
+  animation: hb-scroll 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
-.hero-slider__btn:focus-visible,
-.hero-slider__dot:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+@keyframes hb-scroll {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.hero-banner :focus-visible {
+  outline: 2px solid var(--hb-ink);
+  outline-offset: 3px;
+}
+
+/* ---- Tablet / phone ------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .hero-banner__glass {
+    width: 34%;
+  }
+  .hero-banner__content {
+    left: 10%;
+  }
+  .hero-banner__arrow {
+    width: 84px;
+    height: 44px;
+    margin-top: -22px;
+  }
+  .hero-banner__arrow--prev {
+    left: 14px;
+  }
+  .hero-banner__arrow--next {
+    right: 14px;
+  }
+  .hero-banner__follow {
+    left: 6%;
+  }
+  .hero-banner__scroll {
+    right: 6%;
+  }
+}
+@media (max-width: 767px) {
+  .hero-banner__img {
+    object-position: var(--hb-focus-m, var(--hb-focus, 50% 35%));
+  }
+  /* The glass becomes a band behind the text along the bottom of the photo. */
+  .hero-banner__glass {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 46%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%);
+    mask-image: linear-gradient(to bottom, transparent, #000 28%);
+    box-shadow: none;
+    background: rgb(0 0 0 / 0.12);
+  }
+  .hero-banner__content {
+    left: 22px;
+    right: 22px;
+    top: auto;
+    bottom: 128px;
+    transform: none;
+  }
+  .hero-banner__title {
+    font-size: clamp(34px, 10vw, 46px);
+  }
+  .hero-banner__cta {
+    margin-top: 26px;
+  }
+  .hero-banner__arrow {
+    display: none;
+  }
+  .hero-banner__dashes {
+    bottom: 24px;
+    gap: 10px;
+  }
+  .hero-banner__dash {
+    width: 30px;
+  }
+  .hero-banner__follow {
+    left: 22px;
+    bottom: 72px;
+    gap: 14px;
+  }
+  .hero-banner__follow > span {
+    display: none;
+  }
+  .hero-banner__scroll {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slider__tilt {
-    transform: none;
+  .hero-banner__slide,
+  .hero-banner__slide[data-current] {
     transition: none;
   }
-  .hero-slider__slide[data-current] .hero-slider__img {
+  .hero-banner__slide[data-current] .hero-banner__img,
+  .hero-banner__slide[data-current] .hero-banner__content > *,
+  .hero-banner__scroll-line::after {
     animation: none;
+  }
+  .hero-banner__content > * {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -25,10 +25,10 @@ export default async function ContentPage() {
             and every published version can be restored.
           </p>
           <p className="mt-2 max-w-2xl rounded border border-bronze/40 bg-cream px-3 py-2 text-sm text-espresso" data-testid="hero-slider-note">
-            The home hero is now a picture slider with no text on it. Banners switched on in{" "}
-            <Link href="/admin/slider" className="underline">Slider</Link> are shown first. When none are on, it shows the
-            pictures of the visible scenes below, using each scene&apos;s image description and button link. Headings, text and
-            camera settings are no longer shown on the home page.
+            The home hero is now a banner slider managed in{" "}
+            <Link href="/admin/slider" className="underline">Slider</Link> (photo, small line, title and button for each banner).
+            The store tour pictures below are no longer shown on the home page; they are kept here, with their versions, in
+            case you want them back.
           </p>
         </div>
         <div className="flex gap-2">

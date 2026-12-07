@@ -31,9 +31,8 @@ test("content editor drafts, previews, publishes and rolls back the hero picture
   await expect(page.getByRole("heading", { name: "Home store tour" })).toBeVisible();
 
   const scene1 = page.getByRole("form", { name: "Scene 1" });
-  // The hero slider shows pictures only, so the image description (alt text) is what reaches the home page.
+  // The store-tour preview shows each scene picture with its image description (alt text).
   const alt = scene1.getByLabel("Image description (for screen readers)");
-  const original = await alt.inputValue();
   const draft = `Store entrance with racks ${randomUUID().slice(0, 5)}`;
 
   // Unsafe links are refused with a clear message.
@@ -45,31 +44,28 @@ test("content editor drafts, previews, publishes and rolls back the hero picture
   await scene1.getByRole("button", { name: "Save draft" }).click();
   await expect(page.getByRole("form", { name: "Scene 1" }).getByRole("status")).toContainText("Draft saved");
 
-  // Draft is visible in preview but not on the live site.
+  // Draft is visible in the store-tour preview. The live home hero no longer uses these
+  // pictures (it shows the Admin → Slider banners), so only the version history is checked.
   await page.goto("/admin/content/preview");
   const firstSlide = (p: Page) => p.locator('[data-slide="1"] img');
   await expect(firstSlide(page)).toHaveAttribute("alt", draft);
   const visitor = await browser.newPage();
   await visitor.goto("/");
-  await expect(firstSlide(visitor)).toHaveAttribute("alt", original);
+  await expect(visitor.locator('img[src*="/assets/store/"]')).toHaveCount(0);
+  await visitor.close();
 
-  // Publish → live.
+  // Publish → a new live version.
   await page.goto("/admin/content");
   const liveRow = page.getByTestId("hero-versions").locator("li").filter({ hasText: "Live" });
   const liveBefore = (await liveRow.textContent())!.match(/Version (\d+)/)![1];
   await page.getByRole("form", { name: "Publish tour" }).getByLabel(/What changed/).fill("E2E heading test");
   await page.getByRole("button", { name: "Publish draft" }).click();
   await expect(page.getByRole("form", { name: "Publish tour" }).getByRole("status")).toContainText("is live");
-  await visitor.reload();
-  await expect(firstSlide(visitor)).toHaveAttribute("alt", draft);
 
-  // Roll back to the previous version → original heading is live again.
+  // Roll back to the previous version.
   const versions = page.getByTestId("hero-versions");
   await versions.getByRole("button", { name: `Roll back to version ${liveBefore}`, exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "is live again" })).toBeVisible();
-  await visitor.reload();
-  await expect(firstSlide(visitor)).toHaveAttribute("alt", original);
-  await visitor.close();
 });
 
 test("content editor edits a help page with blocks, publishes it and rolls back", async ({ page, browser }) => {

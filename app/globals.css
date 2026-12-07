@@ -249,3 +249,10 @@ body {
   --viz-muted: #cfc8be;
   --viz-track: #f1ece4;
 }
+
+/* Header floating over the home hero: count badges flip to white so they stay visible. */
+[data-site-header][data-overlay] [data-testid="cart-count"],
+[data-site-header][data-overlay] [data-testid="wishlist-count"] {
+  background: #fff;
+  color: var(--color-ink);
+}

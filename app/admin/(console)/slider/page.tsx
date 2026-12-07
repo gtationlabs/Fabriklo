@@ -20,17 +20,17 @@ const local = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() + 
 function SlideFields({ s }: { s: Slide | null }) {
   return (
     <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-      <TextField label="Eyebrow" name="eyebrow" defaultValue={s?.eyebrow} maxLength={40} placeholder="New season" />
-      <TextField label="Title" name="title" defaultValue={s?.title} required maxLength={80} className="lg:col-span-3" />
-      <TextField label="Subtitle" name="subtitle" defaultValue={s?.subtitle} maxLength={160} className="md:col-span-2 lg:col-span-4" />
-      <TextField label="Button label" name="cta_label" defaultValue={s?.cta_label} maxLength={30} placeholder="Shop now" />
-      <TextField label="Button link" name="link_url" defaultValue={s?.link_url} maxLength={300} placeholder="/shop?sort=new" />
-      <SelectField label="Text colour" name="theme" defaultValue={s?.theme ?? "dark"} options={[{ value: "dark", label: "Light text on dark image" }, { value: "light", label: "Dark text on light image" }]} />
+      <TextField label="Small line above the title" name="eyebrow" defaultValue={s?.eyebrow} maxLength={40} placeholder="Winter Special" />
+      <TextField label="Title (large text)" name="title" defaultValue={s?.title} required maxLength={80} placeholder="Hoodie" className="lg:col-span-3" />
+      <TextField label="Subtitle (optional, small text under the title)" name="subtitle" defaultValue={s?.subtitle} maxLength={160} className="md:col-span-2 lg:col-span-4" />
+      <TextField label="Button label" name="cta_label" defaultValue={s?.cta_label} maxLength={30} placeholder="Shop now" hint="Shown as an outlined button. Leave empty for “Shop now”." />
+      <TextField label="Button link" name="link_url" defaultValue={s?.link_url} maxLength={300} placeholder="/men" hint="The button only shows when there is a link." />
+      <SelectField label="Text colour" name="theme" defaultValue={s?.theme ?? "dark"} options={[{ value: "dark", label: "White text (most photos)" }, { value: "light", label: "Dark text (very pale photos)" }]} />
       <TextField label="Position" name="position" type="number" min={0} max={999} defaultValue={s?.position ?? 0} />
       <label className="block space-y-1 md:col-span-2">
         <span className={labelCls}>{s ? "Replace image" : "Image"}</span>
         <input type="file" name="image" accept="image/jpeg,image/png,image/webp" className={fieldCls} />
-        <span className="block text-xs text-muted">Wide photo, at least 1600 × 700 looks best. Up to 10 MB; stored as WebP without camera data.</span>
+        <span className="block text-xs text-muted">Full-screen photo: landscape, at least 2400 × 1350 looks best. Keep the main subject in the middle or right; the left quarter sits under a frosted panel with the text. Up to 10 MB; stored as WebP without camera data.</span>
       </label>
       <TextField label="Image description (alt text)" name="image_alt" defaultValue={s?.image_alt} maxLength={160} className="md:col-span-2" />
       <TextField label="Show from (Dhaka time)" name="starts_at" type="datetime-local" defaultValue={local(s?.starts_at ?? null)} />
@@ -49,7 +49,7 @@ export default async function SliderPage() {
   const live = (s: Slide) => s.is_active && (!s.starts_at || Date.parse(s.starts_at) <= now) && (!s.ends_at || Date.parse(s.ends_at) > now);
   return (
     <div>
-      <PageHeader title="Slider" description="Promotional banners shown as a slider on the home page, right below the store tour. Nothing shows until at least one slide is switched on, and scheduled slides appear and disappear on their own." />
+      <PageHeader title="Slider" description="The full-screen banners at the top of the home page: photo, small line, large title and an outlined button. Until at least one slide is switched on, the home page shows Fabriklo's built-in sample banners. Scheduled slides appear and disappear on their own." />
       <Card title="Add a slide" className="mb-6">
         <ActionForm action={saveSlide.bind(null, null)} label="New slide" submitLabel="Add slide">
           <SlideFields s={null} />
