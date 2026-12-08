@@ -15,7 +15,7 @@ describe("admin menu tree", () => {
   });
   it("follows the reference order of top-level sections", () => {
     expect(visibleMenu([...PERMISSIONS]).map((m) => m.label)).toEqual([
-      "Dashboard", "Frontend Editor", "Catalogue", "Sales and delivery", "Customers", "Users and roles", "Settings",
+      "Dashboard", "Frontend Editor", "Catalogue", "Sales and delivery", "Customers", "Reports", "Users and roles", "Settings",
     ]);
   });
   it("finds the group holding a link, including sub-groups", () => {

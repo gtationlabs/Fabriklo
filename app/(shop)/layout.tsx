@@ -3,6 +3,7 @@ import { ConsentBanner } from "@/components/shop/consent-banner";
 import { MarketingBanner } from "@/components/shop/marketing-banner";
 import { SiteFooter } from "@/components/shop/site-footer";
 import { SiteHeader } from "@/components/shop/site-header";
+import { WishlistSync } from "@/components/shop/wishlist";
 import { headers } from "next/headers";
 import { getMetaPixelIds } from "@/lib/settings/public";
 import { cardDataAttributes } from "@/lib/cms/storefront-config";
@@ -28,6 +29,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
         {children}
       </main>
       <SiteFooter />
+      <WishlistSync />
       <ConsentBanner hasTags={Boolean(GA4 || pixels.length)} />
       <AnalyticsTags ga4={GA4} pixels={pixels} nonce={nonce} />
     </>

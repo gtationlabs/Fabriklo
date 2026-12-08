@@ -52,6 +52,7 @@ export const ADMIN_MENU: AdminMenuTop[] = [
     children: [
       link("/admin/orders", "Orders", "orders.read"),
       link("/admin/checkout-leads", "Checkout leads", "orders.read"),
+      link("/admin/returns", "Returns and exchanges", "orders.read"),
       link("/admin/risk", "Risk review", "risk.review"),
       link("/admin/marketing/coupons", "Coupons", "marketing.read"),
       link("/admin/shipping-zones", "Shipping zones", "settings.manage"),
@@ -61,12 +62,18 @@ export const ADMIN_MENU: AdminMenuTop[] = [
   },
   {
     kind: "group", id: "customers", label: "Customers", icon: "customers",
-    children: [link("/admin/users", "All customers", "customers.read")],
+    children: [
+      link("/admin/users", "All customers", "customers.read"),
+      link("/admin/messages", "Messages", "customers.read"),
+      link("/admin/wishlists", "Wishlists", "products.read"),
+    ],
   },
+  { ...link("/admin/reports", "Reports", "analytics.read"), icon: "reports" },
   {
     kind: "group", id: "roles", label: "Users and roles", icon: "roles",
     children: [
       link("/admin/staff", "Team members", "staff.manage"),
+      link("/admin/staff/roles", "Roles and permissions", "staff.manage"),
       link("/admin/audit", "Audit log", "audit.read"),
     ],
   },
