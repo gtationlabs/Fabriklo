@@ -14,6 +14,7 @@ export function MfaFlow({ hasVerifiedFactor }: { hasVerifiedFactor: boolean }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [choices, setChoices] = useState<{ id: string; name: string }[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -23,9 +24,12 @@ export function MfaFlow({ hasVerifiedFactor }: { hasVerifiedFactor: boolean }) {
         setError("Could not load your authenticator settings. Refresh and try again.");
         return;
       }
-      const verified = data.totp.find((f: { id: string; status: string }) => f.status === "verified");
-      if (verified) {
-        if (!cancelled) setFactorId(verified.id);
+      const verified = data.totp.filter((f: { id: string; status: string }) => f.status === "verified");
+      if (verified.length) {
+        if (!cancelled) {
+          setFactorId(verified[0]!.id);
+          setChoices(verified.map((f: { id: string; friendly_name?: string | null }, i: number) => ({ id: f.id, name: f.friendly_name || `Authenticator ${i + 1}` })));
+        }
         return;
       }
       // Clean up abandoned enrolments, then start a fresh one.
@@ -80,7 +84,17 @@ export function MfaFlow({ hasVerifiedFactor }: { hasVerifiedFactor: boolean }) {
           </details>
         </div>
       ) : factorId ? (
-        <p className="text-sm">Enter the 6-digit code from your authenticator app.</p>
+        <div className="space-y-3 text-sm">
+          <p>Enter the 6-digit code from your authenticator app.</p>
+          {choices.length > 1 ? (
+            <label className="block">
+              <span className="block font-medium text-espresso">Which authenticator?</span>
+              <select value={factorId} onChange={(e) => setFactorId(e.target.value)} className="mt-1 w-full rounded border border-line bg-white px-3 py-2">
+                {choices.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </label>
+          ) : null}
+        </div>
       ) : (
         <p className="text-sm text-muted">Loading…</p>
       )}

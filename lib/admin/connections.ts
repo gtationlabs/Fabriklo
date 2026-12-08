@@ -32,6 +32,7 @@ export type ConnectionEnv = Partial<Record<
   | "NAGAD_MERCHANT_ID" | "NAGAD_PUBLIC_KEY" | "NAGAD_PRIVATE_KEY"
   | "WHATSAPP_ACCESS_TOKEN" | "WHATSAPP_PHONE_NUMBER_ID" | "SMTP_URL" | "SMS_GATEWAY_URL" | "SMS_API_KEY" | "NOTIFY_ALLOW_MOCK"
   | "NEXT_PUBLIC_META_PIXEL_ID" | "NEXT_PUBLIC_GA4_MEASUREMENT_ID"
+  | "META_ADS_ACCESS_TOKEN" | "META_AD_ACCOUNT_ID" | "META_PAGE_ACCESS_TOKEN" | "META_LEAD_FORM_IDS"
   | "FASHN_API_KEY" | "TRYON_ALLOW_MOCK"
   | "PATHAO_WEBHOOK_SECRET" | "STEADFAST_WEBHOOK_SECRET" | "REDX_WEBHOOK_SECRET",
   string
@@ -78,7 +79,7 @@ export function describeConnections(env: ConnectionEnv, facts: ConnectionFacts):
   const wa = missingOf(env, ["WHATSAPP_ACCESS_TOKEN", "WHATSAPP_PHONE_NUMBER_ID"]);
   const waMock = wa.length > 0 && mockAllowed(env, "NOTIFY_ALLOW_MOCK");
   out.push({
-    id: "whatsapp", label: "WhatsApp Business", group: "Messaging", href: "/admin/marketing/integrations",
+    id: "whatsapp", label: "WhatsApp Business", group: "Messaging", href: "/admin/marketing/whatsapp",
     description: "Order updates to customers through the WhatsApp Cloud API.",
     state: wa.length === 0 || waMock ? "connected" : "not_connected", test: waMock,
     detail: wa.length === 0 ? "Cloud API number set" : waMock ? "Practice mode, nothing is delivered" : keysLeft(wa.length),
@@ -112,10 +113,27 @@ export function describeConnections(env: ConnectionEnv, facts: ConnectionFacts):
     missing: pixels > 0 ? [] : ["NEXT_PUBLIC_META_PIXEL_ID"],
   });
 
+  const ads = (["META_ADS_ACCESS_TOKEN", "META_AD_ACCOUNT_ID"] as const).filter((k) => !env[k]);
+  out.push({
+    id: "meta_ads", label: "Meta Ads", group: "Meta (Facebook and Instagram)", href: "/admin/marketing/meta-ads",
+    description: "Read-only campaign spend and results from your ad account.",
+    state: ads.length ? "not_connected" : "connected", test: false,
+    detail: ads.length ? `${keysLeft(ads.length)} (sample shown)` : "Ad account linked",
+    missing: [...ads],
+  });
+  const leads = (["META_PAGE_ACCESS_TOKEN", "META_LEAD_FORM_IDS"] as const).filter((k) => !env[k]);
+  out.push({
+    id: "meta_leads", label: "Meta Leads", group: "Meta (Facebook and Instagram)", href: "/admin/marketing/meta-leads",
+    description: "People who filled in your Facebook and Instagram lead forms.",
+    state: leads.length ? "not_connected" : "connected", test: false,
+    detail: leads.length ? `${keysLeft(leads.length)} (sample shown)` : "Lead forms linked",
+    missing: [...leads],
+  });
+
   // Analytics
   out.push({
-    id: "ga4", label: "Google Analytics 4", group: "Analytics", href: "/admin/marketing/integrations",
-    description: "Visits, product views, add to bag and purchases, after cookie consent.",
+    id: "ga4", label: "Google Analytics 4", group: "Analytics", href: "/admin/marketing/google-analytics",
+    description: "Page visits and where shoppers came from, after cookie consent.",
     state: env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ? "connected" : "not_connected", test: false,
     detail: env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ? `Measurement ID ${env.NEXT_PUBLIC_GA4_MEASUREMENT_ID}` : "No measurement ID yet",
     missing: env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ? [] : ["NEXT_PUBLIC_GA4_MEASUREMENT_ID"],
@@ -174,6 +192,8 @@ export function checkConnections(env: ConnectionEnv, list: Connection[]): Connec
   const shape: Record<string, () => string | null> = {
     ga4: () => (/^G-[A-Z0-9]{4,}$/.test(env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? "") ? null : "Measurement ID should look like G-XXXXXXX"),
     meta_pixel: () => (!env.NEXT_PUBLIC_META_PIXEL_ID || /^\d{6,20}$/.test(env.NEXT_PUBLIC_META_PIXEL_ID) ? null : "Pixel ID should be digits only"),
+    meta_ads: () => (/^(act_)?\d{5,25}$/.test(env.META_AD_ACCOUNT_ID ?? "") ? null : "Ad account ID should be digits (act_ is optional)"),
+    meta_leads: () => ((env.META_LEAD_FORM_IDS ?? "").split(",").every((id) => /^\d{5,25}$/.test(id.trim())) ? null : "Lead form IDs should be digits, separated by commas"),
     whatsapp: () => (!env.WHATSAPP_PHONE_NUMBER_ID || /^\d{6,30}$/.test(env.WHATSAPP_PHONE_NUMBER_ID) ? null : "Phone number ID should be digits only"),
     email: () => {
       if (!env.SMTP_URL) return null;

@@ -9,6 +9,11 @@ const TABS = [
   ["/admin/marketing/rules", "Automation rules"],
   ["/admin/marketing/outbox", "Outbox"],
   ["/admin/marketing/campaigns", "Campaigns"],
+  ["/admin/marketing/social", "Social"],
+  ["/admin/marketing/meta-ads", "Meta Ads"],
+  ["/admin/marketing/meta-leads", "Meta Leads"],
+  ["/admin/marketing/whatsapp", "WhatsApp"],
+  ["/admin/marketing/google-analytics", "Google Analytics"],
   ["/admin/marketing/integrations", "Integrations"],
 ] as const;
 
