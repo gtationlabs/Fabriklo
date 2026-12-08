@@ -49,6 +49,13 @@ Storefront: `/`, `/shop`, `/men`, `/women`, `/category/[slug]`, `/collections/[s
 Admin: `/admin/login`, `/admin/mfa`, `/admin`, `/admin/products`, `/admin/products/new`, `/admin/products/[id]`, `/admin/inventory` (+ `/purchase-orders`, `/purchase-orders/new`, `/purchase-orders/[id]`, `/transfers`, `/transfers/new`, `/transfers/[id]`), `/admin/orders`, `/admin/orders/[id]`, `/admin/risk`, `/admin/content`, `/admin/content/preview`, `/admin/content/pages/[id]`, `/admin/tryon`, `/admin/content/theme`, `/admin/staff`, `/admin/welcome` (invite / reset link), `/admin/audit` (+ `/export`), `/admin/settings`, `/admin/marketing` (+ `/coupons`, `/coupons/new`, `/coupons/[id]`, `/newsletter`, `/newsletter/export`, `/templates`, `/rules`, `/rules/new`, `/rules/[id]`, `/outbox`, `/campaigns`, `/integrations`)
 API: `GET /api/products`, `GET /api/cart`, `POST|PATCH|DELETE /api/cart/items`, `POST /api/checkout/quote`, `POST /api/checkout/orders`, `POST /api/payments/[provider]/ipn`, `POST|GET /api/payments/[provider]/return`, `POST /api/payments/mock/complete` (mock only), `POST /api/couriers/[courier]/webhook`, `POST /api/tryon/uploads`, `POST /api/tryon/jobs`, `GET|DELETE /api/tryon/jobs/[id]`, `POST /api/tryon/worker` (secret), `POST|DELETE /api/checkout/coupon`, `POST /api/newsletter/subscribe`, `POST /api/automation/worker` (secret)
 
+## Admin dashboard v2 (Dec 2026, in steps)
+
+Plan: https://claude.ai/artifact/HdxG2H2FskQ8Je7wniHXsm (menu modelled on the owner's earlier shop admin, in Fabriklo's brand).
+
+- Step 1 (done): menu tree in `lib/admin/nav.ts` (Dashboard, Frontend Editor, Catalogue, Sales and delivery, Customers, Users and roles, Settings with Marketing / Integrations sub-groups), collapsible sidebar with an icons-only mode, per-browser Appearance (`/admin/settings/appearance`, cookie `fabriklo_admin_prefs`), Settings overview with a connections grid and a read-only "Check all connections" (`lib/admin/connections.ts`). bKash and Nagad show as not connected; they already work through SSLCOMMERZ.
+- Next: Frontend Editor (header, home sections, product cards, footer); Catalogue (fabrics, size guides, media library); Returns, Messages, Wishlist, Reports, Roles; Social overview, Meta Ads, Meta Leads, WhatsApp, GA4, AI pages.
+
 ## Mock vs live
 
 - **SSLCOMMERZ**: adapter built and unit-tested with stubbed HTTP; **not yet run against the real sandbox** (needs the owner's sandbox store credentials and a public IPN URL). Until credentials exist, non-production builds use a **mock gateway** that is labelled as such everywhere it appears and moves no money. Production with no credentials offers cash on delivery only.

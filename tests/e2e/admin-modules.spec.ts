@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import * as OTPAuth from "otpauth";
 import { Pool } from "pg";
-import { createTestUser, deleteTestUser } from "./helpers";
+import { createTestUser, deleteTestUser, openAdminMenu } from "./helpers";
 
 /**
  * Admin dashboard modules end to end: sidebar + user menu, settings hub,
@@ -56,8 +56,8 @@ test.describe("admin modules", () => {
     created.push(owner.id);
     await signInWithMfa(page, owner.email, owner.password);
 
-    const nav = page.getByRole("navigation", { name: "Admin" });
-    for (const label of ["Dashboard", "Products", "Categories", "Orders", "Checkout Leads", "Slider", "Coupons", "Shipping Zones", "Shipping Methods", "Reviews", "Courier", "Payment Methods", "Users", "Settings"]) {
+    const nav = await openAdminMenu(page);
+    for (const label of ["Dashboard", "All products", "Categories and menu", "Orders", "Checkout leads", "Home slider", "Coupons", "Shipping zones", "Shipping methods", "Reviews", "Couriers", "Payment gateways", "All customers", "Overview", "Appearance"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
     await expect(page.getByTestId("admin-email")).toHaveText(owner.email);
@@ -65,9 +65,9 @@ test.describe("admin modules", () => {
     // User menu → View Profile.
     await page.getByTestId("user-menu-button").click();
     const menu = page.getByRole("menu", { name: "Account" });
-    await expect(menu.getByRole("menuitem", { name: "Account Settings" })).toBeVisible();
-    await expect(menu.getByRole("menuitem", { name: "Logout" })).toBeVisible();
-    await menu.getByRole("menuitem", { name: "View Profile" }).click();
+    await expect(menu.getByRole("menuitem", { name: "Account settings" })).toBeVisible();
+    await expect(menu.getByRole("menuitem", { name: "Log out" })).toBeVisible();
+    await menu.getByRole("menuitem", { name: "View profile" }).click();
     await expect(page).toHaveURL(/\/admin\/settings\/profile$/);
     const profile = page.getByRole("form", { name: "Profile details" });
     await profile.getByLabel("Display name").fill("Owner Ayesha");
@@ -82,7 +82,7 @@ test.describe("admin modules", () => {
     await expect(settingsNav.getByRole("link", { name: "Meta Pixels & Datasets" })).toBeVisible();
     await expect(settingsNav.getByRole("link", { name: "Profile" })).toHaveCount(0);
     await page.getByPlaceholder("Search settings...").fill("");
-    for (const label of ["Account", "Security", "Store details", "Invoice & packing slip", "Social profiles", "API & Webhooks"]) {
+    for (const label of ["Account", "Login security", "Store details", "Invoice & packing slip", "Social profiles", "API & Webhooks"]) {
       await expect(settingsNav.getByRole("link", { name: label })).toBeVisible();
     }
     const exp = await page.request.get("/admin/settings/export");
@@ -110,7 +110,8 @@ test.describe("admin modules", () => {
     for (const [href, heading] of [
       ["/admin/checkout-leads", "Checkout Leads"], ["/admin/slider", "Slider"], ["/admin/reviews", "Reviews"], ["/admin/shipping-zones", "Shipping Zones"],
       ["/admin/shipping-methods", "Shipping Methods"], ["/admin/courier", "Courier"], ["/admin/payment-methods", "Payment Methods"], ["/admin/users", "Users"],
-      ["/admin/settings/security", "Settings"], ["/admin/settings/invoice", "Settings"], ["/admin/settings/meta-pixels", "Settings"],
+      ["/admin/settings/security", "Login security"], ["/admin/settings/invoice", "Invoice & packing slip"], ["/admin/settings/meta-pixels", "Meta Pixels & Datasets"],
+      ["/admin/settings", "Settings"], ["/admin/settings/appearance", "Appearance"],
     ] as const) {
       await page.goto(href);
       await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();

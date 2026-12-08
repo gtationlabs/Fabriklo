@@ -280,3 +280,13 @@ body {
   background: #fff;
   color: var(--color-ink);
 }
+
+/* Admin "Larger text" preference (Settings > Appearance), saved per browser. */
+[data-admin-text="large"] .admin-main {
+  zoom: 1.08;
+}
+@media print {
+  [data-admin-text="large"] .admin-main {
+    zoom: 1;
+  }
+}

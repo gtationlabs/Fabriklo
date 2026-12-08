@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import * as OTPAuth from "otpauth";
-import { createTestUser, deleteTestUser } from "./helpers";
+import { createTestUser, deleteTestUser, openAdminMenu } from "./helpers";
 
 const created: string[] = [];
 test.afterAll(async () => {
@@ -27,7 +27,7 @@ test("content editor drafts, previews, publishes and rolls back the hero picture
   const u = await createTestUser("content_editor");
   created.push(u.id);
   await signInWithMfa(page, u.email, u.password);
-  await page.getByRole("link", { name: "Content & hero" }).click();
+  await (await openAdminMenu(page)).getByRole("link", { name: "All pages" }).click();
   await expect(page.getByRole("heading", { name: "Home store tour" })).toBeVisible();
 
   const scene1 = page.getByRole("form", { name: "Scene 1" });
