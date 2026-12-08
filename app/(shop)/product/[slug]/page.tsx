@@ -9,6 +9,8 @@ import { ProductView, type ViewPhoto } from "@/components/shop/product-view";
 import { RecentlyViewed } from "@/components/shop/recently-viewed";
 import { ProductReviewsSection } from "@/components/shop/product-reviews";
 import { getProductReviews } from "@/lib/reviews/queries";
+import { FabricDetails, SizeGuideDetails } from "@/components/shop/product-fabric-info";
+import { getProductFabrics, getSizeGuideForCategory } from "@/lib/catalog/fabric-queries";
 import { WishlistButton } from "@/components/shop/wishlist";
 import { garmentKind } from "@/components/shop/garment-art";
 import { TryonPanel } from "@/components/tryon/tryon-panel";
@@ -54,8 +56,9 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   const demoArt = photos.length === 0 && product.is_demo ? demoArtPath(product.slug) : null;
   const artKind = photos.length === 0 && product.category?.slug !== "accessories" ? garmentKind(product.category?.slug ?? null, product.title) : null;
 
-  const [identity, contact, related, reviews, reviewer] = await Promise.all([
+  const [identity, contact, related, reviews, reviewer, fabrics, sizeGuide] = await Promise.all([
     getStoreIdentity(), getStoreContact(), relatedProducts(product), getProductReviews(product.id), customer ? Promise.resolve(customer) : getCustomer(),
+    getProductFabrics(product.id), getSizeGuideForCategory(product.category?.slug ?? null),
   ]);
   const crumbs = productBreadcrumb(product);
   const url = `${publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/product/${product.slug}`;
@@ -116,6 +119,8 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
                 <p className="mt-2 whitespace-pre-line text-neutral-700">{product.description}</p>
               </details>
             ) : null}
+            <FabricDetails fabrics={fabrics} />
+            <SizeGuideDetails guide={sizeGuide} />
             <details className="py-4">
               <summary className="cursor-pointer font-medium text-ink">Materials & care</summary>
               <p className="mt-3 whitespace-pre-line text-neutral-700">{product.materials}</p>
