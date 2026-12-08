@@ -3,16 +3,10 @@ import { Logo } from "@/components/brand/logo";
 import { Menu, Search, ShoppingBag, UserRound } from "lucide-react";
 import { getCart } from "@/lib/cart/service";
 import { getStoreIdentity } from "@/lib/settings/public";
+import { getStorefrontConfig } from "@/lib/cms/storefront-settings";
 import { WishlistLink } from "./wishlist";
 import { HeaderShell } from "./header-shell";
 
-const NAV = [
-  { href: "/collections/new-arrivals", label: "New Arrivals" },
-  { href: "/men", label: "Men" },
-  { href: "/women", label: "Women" },
-  { href: "/category/accessories", label: "Accessories" },
-  { href: "/shop", label: "Shop all" },
-];
 
 const MORE = [
   { href: "/wishlist", label: "Wishlist" },
@@ -28,7 +22,9 @@ const MORE = [
  * On the home page it floats transparent over the hero banner (see HeaderShell).
  */
 export async function SiteHeader() {
-  const [cart, identity] = await Promise.all([getCart(), getStoreIdentity()]);
+  const [cart, identity, { header }] = await Promise.all([getCart(), getStoreIdentity(), getStorefrontConfig()]);
+  // Menu links and the solid button come from Admin → Frontend Editor → Header.
+  const NAV = header.links;
   return (
     <HeaderShell>
       <div className="mx-auto grid h-16 max-w-7xl lg:h-20 grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6">
@@ -38,6 +34,7 @@ export async function SiteHeader() {
               <Menu aria-hidden className="h-5 w-5" strokeWidth={1.6} />
             </summary>
             <nav aria-label="Mobile" className="absolute left-0 top-12 w-64 rounded-[6px] border border-neutral-200 bg-white p-2 text-[14px] text-ink shadow-lg">
+              {header.show_search ? (
               <form action="/search" role="search" className="mb-2 sm:hidden">
                 <label htmlFor="mobile-search" className="sr-only">
                   Search products
@@ -47,8 +44,9 @@ export async function SiteHeader() {
                   <input id="mobile-search" name="q" type="search" placeholder="Search products" maxLength={80} className="w-full bg-transparent px-2 py-2 text-[14px] focus:outline-none" />
                 </div>
               </form>
-              {NAV.map((n) => (
-                <Link key={n.href} href={n.href} className="block rounded-[4px] px-3 py-2 hover:bg-mist">
+              ) : null}
+              {NAV.map((n, i) => (
+                <Link key={`${i}-${n.href}`} href={n.href} className="block rounded-[4px] px-3 py-2 hover:bg-mist">
                   {n.label}
                 </Link>
               ))}
@@ -61,8 +59,8 @@ export async function SiteHeader() {
             </nav>
           </details>
           <nav aria-label="Primary" className="hidden items-center gap-6 text-[13px] font-semibold lg:flex">
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="whitespace-nowrap decoration-bronze decoration-2 underline-offset-[8px] hover:underline">
+            {NAV.map((n, i) => (
+              <Link key={`${i}-${n.href}`} href={n.href} className="whitespace-nowrap decoration-bronze decoration-2 underline-offset-[8px] hover:underline">
                 {n.label}
               </Link>
             ))}
@@ -76,9 +74,11 @@ export async function SiteHeader() {
         </Link>
 
         <div className="flex items-center justify-end gap-0.5 sm:gap-1 lg:gap-2">
-          <Link href="/search" className="flex h-10 w-10 items-center justify-center" aria-label="Search">
-            <Search aria-hidden className="h-5 w-5" strokeWidth={1.6} />
-          </Link>
+          {header.show_search ? (
+            <Link href="/search" className="flex h-10 w-10 items-center justify-center" aria-label="Search">
+              <Search aria-hidden className="h-5 w-5" strokeWidth={1.6} />
+            </Link>
+          ) : null}
           <Link href="/cart" className="relative flex h-10 w-10 items-center justify-center" aria-label={`Cart, ${cart.item_count} items`}>
             <ShoppingBag aria-hidden className="h-5 w-5" strokeWidth={1.6} />
             {cart.item_count > 0 ? (
@@ -91,9 +91,11 @@ export async function SiteHeader() {
           <Link href="/account" className="flex h-10 w-10 items-center justify-center" aria-label="My account">
             <UserRound aria-hidden className="h-5 w-5" strokeWidth={1.6} />
           </Link>
-          <Link href="/stores" className="ml-2 hidden h-11 items-center rounded-[2px] bg-bronze px-5 text-[13px] font-semibold uppercase tracking-[0.04em] text-white transition hover:bg-bronze-strong lg:flex" data-testid="header-outlets">
-            Outlets
-          </Link>
+          {header.outlets.show ? (
+            <Link href={header.outlets.href} className="ml-2 hidden h-11 items-center rounded-[2px] bg-bronze-hot px-5 text-[13px] font-semibold uppercase tracking-[0.04em] text-white transition hover:bg-bronze-strong lg:flex" data-testid="header-outlets">
+              {header.outlets.label}
+            </Link>
+          ) : null}
         </div>
       </div>
     </HeaderShell>

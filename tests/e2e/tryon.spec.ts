@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import * as OTPAuth from "otpauth";
 import { Pool } from "pg";
 import sharp from "sharp";
-import { createTestUser, deleteTestUser, serviceClient } from "./helpers";
+import { createTestUser, deleteTestUser, serviceClient, openAdminMenu } from "./helpers";
 
 /**
  * Virtual try-on through the LABELLED DEMO MOCK (the test server has no FASHN
@@ -139,7 +139,7 @@ test.describe("virtual try-on (demo mock)", () => {
     const staff = await createTestUser("super_admin");
     created.push(staff.id);
     await signInWithMfa(page, staff.email, staff.password);
-    await page.getByRole("link", { name: "AI try-on" }).click();
+    await (await openAdminMenu(page)).getByRole("link", { name: "AI try-on" }).click();
     await expect(page.getByRole("heading", { name: "AI try-on" })).toBeVisible();
     await expect(page.getByText("MOCK: no real try-on, no spend")).toBeVisible();
     await expect(page.getByTestId("tryon-stats")).toContainText("Credits today");

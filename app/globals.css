@@ -290,3 +290,23 @@ body {
     zoom: 1;
   }
 }
+
+/*
+ * Product card options (Admin → Frontend Editor → Product cards). The shop's
+ * <main> carries data-card-* switches; cards mark their parts. Pure CSS so the
+ * same setting reaches cards rendered on the server and in the browser.
+ */
+[data-card-code="off"] [data-card-part="code"],
+[data-card-sale="off"] [data-card-part="sale"],
+[data-card-discount="off"] [data-card-part="discount"],
+[data-card-colours="off"] [data-card-part="colours"],
+[data-card-quick="off"] [data-card-part="quick"],
+[data-card-wish="off"] [data-card-part="wish"] {
+  display: none;
+}
+[data-card-ratio="3-4"] .card-frame {
+  aspect-ratio: 3 / 4;
+}
+[data-card-ratio="1-1"] .card-frame {
+  aspect-ratio: 1 / 1;
+}

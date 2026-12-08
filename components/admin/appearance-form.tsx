@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useState, useTransition, type FormEvent } from "react";
 import { saveAppearance } from "@/app/admin/(console)/settings/appearance/actions";
 import { idleState } from "@/lib/admin/action-state";
 import type { AdminPrefs } from "@/lib/admin/prefs";
@@ -23,10 +23,17 @@ function Choice({ name, value, checked, onPick, title, hint, children }: { name:
 
 export function AppearanceForm({ prefs }: { prefs: AdminPrefs }) {
   const [state, run, pending] = useActionState(saveAppearance, idleState);
+  const [, startTransition] = useTransition();
+  // Submit without React's automatic form reset so the chosen options stay selected.
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    startTransition(() => run(fd));
+  };
   const [sidebar, setSidebar] = useState(prefs.sidebar);
   const [text, setText] = useState(prefs.text);
   return (
-    <form action={run} className="space-y-6 rounded-xl border border-line bg-white p-5">
+    <form onSubmit={onSubmit} className="space-y-6 rounded-xl border border-line bg-white p-5">
       <fieldset>
         <legend className="mb-3 text-sm font-semibold text-espresso">Sidebar</legend>
         <div className="grid gap-4 md:grid-cols-2">

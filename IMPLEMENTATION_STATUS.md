@@ -54,7 +54,8 @@ API: `GET /api/products`, `GET /api/cart`, `POST|PATCH|DELETE /api/cart/items`, 
 Plan: https://claude.ai/artifact/HdxG2H2FskQ8Je7wniHXsm (menu modelled on the owner's earlier shop admin, in Fabriklo's brand).
 
 - Step 1 (done): menu tree in `lib/admin/nav.ts` (Dashboard, Frontend Editor, Catalogue, Sales and delivery, Customers, Users and roles, Settings with Marketing / Integrations sub-groups), collapsible sidebar with an icons-only mode, per-browser Appearance (`/admin/settings/appearance`, cookie `fabriklo_admin_prefs`), Settings overview with a connections grid and a read-only "Check all connections" (`lib/admin/connections.ts`). bKash and Nagad show as not connected; they already work through SSLCOMMERZ.
-- Next: Frontend Editor (header, home sections, product cards, footer); Catalogue (fabrics, size guides, media library); Returns, Messages, Wishlist, Reports, Roles; Social overview, Meta Ads, Meta Leads, WhatsApp, GA4, AI pages.
+- Step 2 (done): Frontend Editor at `/admin/storefront` (header menu links + button + search, home section order/visibility + titles, product card options as CSS switches on `<main data-card-*>`, footer text/blocks, shortcuts to info pages). Settings `storefront.*` in site_settings via audited RPC `admin_update_storefront_setting` (cms.edit); migration `20261208000100_storefront_editor.sql` must be pushed (`npx supabase db push --linked`); until then the shop uses the built-in defaults and saving shows a hint. Header "Outlets" button now uses the darker orange (white text was 3.9:1).
+- Next: Catalogue (fabrics, size guides, media library); Returns, Messages, Wishlist, Reports, Roles; Social overview, Meta Ads, Meta Leads, WhatsApp, GA4, AI pages.
 
 ## Mock vs live
 

@@ -23,7 +23,12 @@ export const ADMIN_MENU: AdminMenuTop[] = [
   {
     kind: "group", id: "frontend", label: "Frontend Editor", icon: "frontend",
     children: [
+      link("/admin/storefront", "Frontend overview", "cms.edit"),
       link("/admin/content", "All pages", "cms.edit"),
+      link("/admin/storefront/header", "Header", "cms.edit"),
+      link("/admin/storefront/home", "Home page", "cms.edit"),
+      link("/admin/storefront/product-cards", "Product cards", "cms.edit"),
+      link("/admin/storefront/footer", "Footer", "cms.edit"),
       link("/admin/slider", "Home slider", "cms.edit"),
       link("/admin/content/theme", "Theme colours and fonts", "cms.edit"),
     ],

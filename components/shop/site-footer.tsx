@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { getStoreContact, getStoreIdentity, getStoreSocial } from "@/lib/settings/public";
+import { getStorefrontConfig } from "@/lib/cms/storefront-settings";
 import { NewsletterForm } from "./newsletter-form";
 import { Turnstile } from "@/components/security/turnstile";
 
@@ -42,7 +43,7 @@ const COLUMNS = [
 ] as const;
 
 export async function SiteFooter() {
-  const [identity, contact, social] = await Promise.all([getStoreIdentity(), getStoreContact(), getStoreSocial()]);
+  const [identity, contact, social, { footer }] = await Promise.all([getStoreIdentity(), getStoreContact(), getStoreSocial(), getStorefrontConfig()]);
   const socialLinks = ([
     ["Facebook", social.facebook], ["Instagram", social.instagram], ["TikTok", social.tiktok], ["YouTube", social.youtube],
     ["WhatsApp", social.whatsapp ? `https://wa.me/${social.whatsapp.replace(/^\+/, "")}` : ""],
@@ -55,9 +56,9 @@ export async function SiteFooter() {
             <Logo variant="stacked" tone="light" height={96} />
           </Link>
           <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-white/70">
-            {(identity.tagline || "Considered clothing for everyday life in Bangladesh").replace(/[.!]?$/, ".")} Prices in BDT, cash on delivery across Bangladesh.
+            {footer.about || `${(identity.tagline || "Considered clothing for everyday life in Bangladesh").replace(/[.!]?$/, ".")} Prices in BDT, cash on delivery across Bangladesh.`}
           </p>
-          {contact ? (
+          {contact && footer.show_contact ? (
             <address className="mt-4 space-y-1.5 text-[13px] not-italic text-white/75">
               <a href={`tel:${contact.phone}`} className="flex min-h-6 items-center gap-2 hover:underline">
                 <Phone aria-hidden className="h-3.5 w-3.5" />
@@ -83,9 +84,11 @@ export async function SiteFooter() {
               ))}
             </ul>
           ) : null}
-          <div className="mt-6 max-w-sm">
-            <NewsletterForm challenge={<Turnstile action="newsletter" />} />
-          </div>
+          {footer.show_newsletter ? (
+            <div className="mt-6 max-w-sm">
+              <NewsletterForm challenge={<Turnstile action="newsletter" />} />
+            </div>
+          ) : null}
         </div>
         {COLUMNS.map((col) => (
           <nav key={col.title} aria-label={col.title}>
@@ -107,7 +110,7 @@ export async function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {identity.name}. All prices in BDT.
           </p>
-          <p>Store renders © their owner. Demo catalogue for development.</p>
+          {footer.bottom_note ? <p data-testid="footer-note">{footer.bottom_note}</p> : null}
         </div>
       </div>
     </footer>
