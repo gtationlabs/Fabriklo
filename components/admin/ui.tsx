@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Inbox } from "lucide-react";
 
 export const fieldCls =
   "w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm text-charcoal outline-none focus:border-espresso focus:ring-2 focus:ring-espresso/10";
@@ -87,16 +88,28 @@ export function Badge({ tone = "neutral", children }: { tone?: "neutral" | "good
     bad: "bg-danger/10 text-danger",
     info: "bg-espresso/10 text-espresso",
   }[tone];
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${cls}`}>{children}</span>;
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ${cls}`}>
+      <span aria-hidden className="size-1.5 rounded-full bg-current opacity-70" />
+      {children}
+    </span>
+  );
 }
 
 export function EmptyState({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-xl border border-dashed border-line bg-white p-8 text-center text-sm text-muted">{children}</p>;
+  return (
+    <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-line bg-white/70 px-6 py-10 text-center">
+      <span aria-hidden className="grid size-11 place-items-center rounded-full bg-cream text-bronze-strong">
+        <Inbox className="size-5" />
+      </span>
+      <p className="max-w-md text-sm text-muted">{children}</p>
+    </div>
+  );
 }
 
 export function ButtonLink({ href, children, variant = "primary" }: { href: string; children: React.ReactNode; variant?: "primary" | "secondary" }) {
   return (
-    <Link href={href} className={variant === "primary" ? "rounded-lg bg-bronze-strong px-4 py-2 text-sm font-medium text-cream hover:bg-bronze-deep" : "rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-espresso hover:bg-mist"}>
+    <Link href={href} className={variant === "primary" ? "inline-flex items-center gap-2 rounded-lg bg-bronze-strong px-4 py-2 text-sm font-medium text-cream shadow-sm hover:bg-bronze-deep hover:shadow" : "inline-flex items-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-espresso shadow-sm hover:border-bronze-strong/40 hover:bg-mist"}>
       {children}
     </Link>
   );
@@ -109,7 +122,7 @@ export function Table({ children, testId }: { children: React.ReactNode; testId?
     </div>
   );
 }
-export const thCls = "px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted";
+export const thCls = "bg-cream/60 px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted";
 export const tdCls = "border-t border-line px-4 py-3 align-top";
 
 /** Settings panel header (icon, title, description), as in the settings screenshots. */

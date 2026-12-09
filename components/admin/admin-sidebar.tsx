@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  BarChart3, ChevronDown, ChevronRight, ChevronsUpDown, LayoutDashboard, LayoutTemplate, LogOut, Menu, Settings,
+  BarChart3, ChevronRight, ChevronsUpDown, LayoutDashboard, LayoutTemplate, LogOut, Menu, Search, Settings,
   Shirt, Store, Truck, User, UserCog, Users, X, type LucideIcon,
 } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
@@ -95,6 +95,15 @@ function UserMenu({ user, compact }: { user: ShellUser; compact: boolean }) {
   );
 }
 
+/** Animated open/close wrapper for a menu group (see .nav-collapse in globals.css). */
+function Collapse({ open, children }: { open: boolean; children: React.ReactNode }) {
+  return (
+    <div className="nav-collapse" data-open={open ? "" : undefined}>
+      <div>{children}</div>
+    </div>
+  );
+}
+
 const topRow = "flex w-full items-center gap-3 rounded-lg px-3 py-2 transition-colors";
 const topIdle = "text-charcoal/85 hover:bg-mist hover:text-espresso";
 const topActive = "bg-bronze-strong font-medium text-white";
@@ -130,9 +139,9 @@ function Branch({ entries, active, open, toggle, depth }: { entries: AdminMenuEn
               className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-mist ${holds ? "font-medium text-espresso" : "text-charcoal/85"}`}
             >
               <span className="flex-1">{e.label}</span>
-              {isOpen ? <ChevronDown className="size-4 text-muted" aria-hidden /> : <ChevronRight className="size-4 text-muted" aria-hidden />}
+              <ChevronRight className="nav-chevron size-4 text-muted" aria-hidden />
             </button>
-            {isOpen ? <Branch entries={e.children} active={active} open={open} toggle={toggle} depth={depth + 1} /> : null}
+            <Collapse open={isOpen}><Branch entries={e.children} active={active} open={open} toggle={toggle} depth={depth + 1} /></Collapse>
           </li>
         );
       })}
@@ -211,10 +220,16 @@ export function AdminSidebar({ menu, user, iconsOnly = false }: { menu: AdminMen
         <Link href="/admin" className="flex items-center gap-2 text-espresso">
           <Logo variant="horizontal" height={28} alt="Fabriklo" /> <span className="rounded bg-bronze-strong px-1.5 py-0.5 font-sans text-[10px] font-medium text-white">Admin</span>
         </Link>
-        <button type="button" onClick={() => setDrawer((d) => !d)} aria-expanded={drawer} aria-controls="admin-sidebar" className="rounded p-2 hover:bg-mist">
-          {drawer ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
-          <span className="sr-only">{drawer ? "Close menu" : "Open menu"}</span>
-        </button>
+        <span className="flex items-center gap-1">
+          <button type="button" onClick={() => window.dispatchEvent(new Event("fabriklo:admin-search"))} className="rounded p-2 hover:bg-mist">
+            <Search className="size-5" aria-hidden />
+            <span className="sr-only">Search pages</span>
+          </button>
+          <button type="button" onClick={() => setDrawer((d) => !d)} aria-expanded={drawer} aria-controls="admin-sidebar" className="rounded p-2 hover:bg-mist">
+            {drawer ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+            <span className="sr-only">{drawer ? "Close menu" : "Open menu"}</span>
+          </button>
+        </span>
       </div>
       <aside
         id="admin-sidebar"
@@ -279,9 +294,9 @@ export function AdminSidebar({ menu, user, iconsOnly = false }: { menu: AdminMen
                   >
                     <Icon className={`size-[18px] shrink-0 ${holds ? "text-bronze-strong" : ""}`} aria-hidden />
                     <span className="flex-1">{top.label}</span>
-                    {isOpen ? <ChevronDown className="size-4 text-muted" aria-hidden /> : <ChevronRight className="size-4 text-muted" aria-hidden />}
+                    <ChevronRight className="nav-chevron size-4 text-muted" aria-hidden />
                   </button>
-                  {isOpen ? <Branch entries={top.children} active={active} open={open} toggle={toggle} depth={0} /> : null}
+                  <Collapse open={isOpen}><Branch entries={top.children} active={active} open={open} toggle={toggle} depth={0} /></Collapse>
                 </li>
               );
             })}

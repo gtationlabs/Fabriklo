@@ -310,3 +310,188 @@ body {
 [data-card-ratio="1-1"] .card-frame {
   aspect-ratio: 1 / 1;
 }
+
+/*
+ * Admin polish: one place for motion, hover and focus feedback across every
+ * admin page (tables, cards, buttons, fields), so pages stay consistent.
+ */
+.admin-main,
+#admin-sidebar {
+  --admin-tint: color-mix(in srgb, var(--color-bronze-strong) 5%, transparent);
+  --admin-ring: color-mix(in srgb, var(--color-bronze-strong) 18%, transparent);
+  --admin-shadow: 0 1px 2px rgb(43 29 20 / 0.04), 0 2px 6px rgb(43 29 20 / 0.04);
+}
+.admin-main :is(section, div, article).rounded-xl.border.bg-white {
+  box-shadow: var(--admin-shadow);
+}
+.admin-main :is(a, button).rounded-xl.border.bg-white:hover,
+.admin-main a.rounded-xl.border:hover {
+  box-shadow: 0 4px 16px rgb(43 29 20 / 0.08);
+  border-color: color-mix(in srgb, var(--color-bronze-strong) 35%, var(--color-line));
+}
+.admin-main :is(a, button, summary),
+#admin-sidebar :is(a, button) {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 180ms ease,
+    transform 120ms ease;
+}
+.admin-main button:not(:disabled):active {
+  transform: translateY(1px);
+}
+.admin-main :is(a, button, summary, [tabindex]):focus-visible,
+#admin-sidebar :is(a, button):focus-visible {
+  outline: 2px solid var(--color-bronze-strong);
+  outline-offset: 2px;
+}
+.admin-main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]), select, textarea) {
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.admin-main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([data-bare]), select, textarea):hover:not(:focus):not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-bronze-strong) 30%, var(--color-line));
+}
+.admin-main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]):not([data-bare]), select, textarea):focus {
+  outline: none;
+  border-color: var(--color-bronze-strong);
+  box-shadow: 0 0 0 3px var(--admin-ring);
+}
+.admin-main button:disabled {
+  cursor: progress;
+}
+.admin-main table tbody tr {
+  transition: background-color 120ms ease;
+}
+.admin-main table tbody tr:hover {
+  background-color: var(--admin-tint);
+}
+.admin-main table thead th {
+  white-space: nowrap;
+}
+.admin-main details > summary {
+  cursor: pointer;
+}
+
+/* Sidebar groups open and close smoothly; closed groups stay out of tab order and the accessibility tree. */
+.nav-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 220ms ease,
+    visibility 220ms;
+}
+.nav-collapse[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.nav-collapse > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.nav-chevron {
+  transition: transform 200ms ease;
+}
+[aria-expanded="true"] > .nav-chevron {
+  transform: rotate(90deg);
+}
+#admin-sidebar {
+  transition: width 200ms ease;
+}
+
+@keyframes admin-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes admin-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes admin-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+@keyframes admin-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+@keyframes admin-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes admin-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.85);
+  }
+}
+.admin-page {
+  animation: admin-enter 260ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.admin-fade {
+  animation: admin-fade-in 150ms ease-out both;
+}
+.admin-pop {
+  animation: admin-pop-in 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.admin-toast {
+  animation: admin-toast-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.admin-skeleton {
+  background: linear-gradient(90deg, #efe8dc 0%, #f8f4ee 50%, #efe8dc 100%) 0 0 / 200% 100%;
+  animation: admin-shimmer 1.3s linear infinite;
+}
+.admin-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 80;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-bronze-strong), var(--color-bronze));
+  transform-origin: left;
+  animation: admin-progress 6s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+.admin-progress--done {
+  animation: none;
+  transform: scaleX(1);
+  opacity: 0;
+  transition:
+    transform 200ms ease,
+    opacity 300ms ease 120ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-page,
+  .admin-fade,
+  .admin-pop,
+  .admin-toast,
+  .admin-skeleton {
+    animation: none;
+  }
+  .nav-collapse,
+  .nav-chevron,
+  #admin-sidebar,
+  .admin-main :is(a, button, summary) {
+    transition: none;
+  }
+  .admin-main button:not(:disabled):active {
+    transform: none;
+  }
+}
+/* The page-search field sits in its own framed box, so it needs no extra ring. */
+.admin-main input[data-bare]:focus,
+.admin-main input[data-bare]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}

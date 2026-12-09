@@ -1,7 +1,9 @@
 "use client";
 
-import { useActionState, useTransition, type FormEvent } from "react";
+import { useActionState, useEffect, useTransition, type FormEvent } from "react";
+import { Loader2 } from "lucide-react";
 import { idleState, type ActionState } from "@/lib/admin/action-state";
+import { toast } from "@/lib/admin/toast";
 
 type Action = (prev: ActionState, fd: FormData) => Promise<ActionState>;
 
@@ -33,6 +35,10 @@ export function ActionForm({
 }) {
   const [state, run, pending] = useActionState(action, idleState);
   const [, startTransition] = useTransition();
+  // Visual confirmation in the corner; the inline message below stays the accessible one.
+  useEffect(() => {
+    if (state.message) toast(state.ok ? "success" : "error", state.ok ? (danger ? "Done" : "Saved") : "Not saved: see the form");
+  }, [state, danger]);
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (confirm && !window.confirm(confirm)) return;
@@ -47,10 +53,13 @@ export function ActionForm({
       {children}
       <div className={compact ? "contents" : "flex flex-wrap items-center gap-3"}>
         <button type="submit" disabled={pending} className={btn}>
-          {pending ? "Saving…" : submitLabel}
+          <span className="inline-flex items-center gap-2">
+            {pending ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+            {pending ? "Saving…" : submitLabel}
+          </span>
         </button>
         {state.message ? (
-          <p role={state.ok ? "status" : "alert"} className={`text-sm ${state.ok ? "text-success" : "text-danger"}`}>
+          <p role={state.ok ? "status" : "alert"} className={`admin-fade text-sm ${state.ok ? "text-success" : "text-danger"}`}>
             {state.message}
           </p>
         ) : null}

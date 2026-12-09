@@ -91,6 +91,40 @@ test("grouped sidebar, appearance preferences and the settings overview", async 
   await expect(page.getByRole("status").filter({ hasText: "Appearance saved" })).toBeVisible();
   await page.reload();
   await expect(page.locator("#admin-sidebar")).toHaveAttribute("data-sidebar", "full");
+
+  // Ctrl+K opens the page search; typing filters, Enter opens the highlighted page.
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog", { name: "Go to a page" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("combobox", { name: "Search admin pages" }).fill("fabri");
+  await expect(dialog.getByRole("option").first()).toContainText("Fabrics");
+  await shot(page, "quick-search");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/admin\/fabrics$/);
+  await expect(dialog).toBeHidden();
+  const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
+  await expect(crumbs).toContainText("Catalogue");
+  await expect(crumbs.locator('[aria-current="page"]')).toHaveText("Fabrics");
+
+  // "/" also opens it, Escape closes it, and a search with no match says so.
+  await page.getByRole("heading", { level: 1 }).click();
+  await page.keyboard.press("/");
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("combobox").fill("zzzz");
+  await expect(dialog).toContainText("No page matches");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+
+  // A saved form shows its inline message and a corner toast.
+  await page.goto("/admin/settings/invoice");
+  await expect(crumbs).toContainText("Settings");
+  await expect(crumbs).toContainText("Store");
+  await expect(crumbs.locator('[aria-current="page"]')).toHaveText("Invoice & packing slip");
+  const form = page.getByRole("form", { name: "Invoice settings" });
+  await form.getByRole("button", { name: "Save invoice settings" }).click();
+  await expect(form.getByRole("status")).toBeVisible();
+  await expect(page.getByTestId("admin-toasts")).toContainText("Saved");
+  await shot(page, "save-toast");
 });
 
 test("phone layout: drawer menu and the folded settings menu", async ({ page }) => {
@@ -109,6 +143,10 @@ test("phone layout: drawer menu and the folded settings menu", async ({ page }) 
   await fold.click();
   await expect(page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Appearance" })).toBeVisible();
   await shot(page, "mobile-settings");
+  // The phone header has its own button for the page search.
+  await page.getByRole("button", { name: "Search pages" }).click();
+  await expect(page.getByRole("dialog", { name: "Go to a page" })).toBeVisible();
+  await page.keyboard.press("Escape");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });

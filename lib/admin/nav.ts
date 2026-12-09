@@ -167,3 +167,16 @@ export function groupContains(group: AdminMenuGroup, href: string | null): boole
   if (!href) return false;
   return group.children.some((c) => (c.kind === "link" ? c.href === href : groupContains(c, href)));
 }
+
+/** Labels from the top of the menu down to the link that owns `href`, for breadcrumbs and search. */
+export function menuTrail(entries: readonly (AdminMenuEntry | AdminMenuTop)[], href: string | null): string[] {
+  if (!href) return [];
+  for (const e of entries) {
+    if (e.kind === "link") {
+      if (e.href === href) return [e.label];
+    } else if (groupContains(e, href)) {
+      return [e.label, ...menuTrail(e.children, href)];
+    }
+  }
+  return [];
+}
