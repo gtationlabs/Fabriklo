@@ -1,5 +1,6 @@
+import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { admin, as, createStaff, createUser, deleteUsers, pool, switchActor, type Sql } from "./helpers";
+import { admin, as, createStaff, createUser, deleteUsers, oneVariant, pool, switchActor, type Sql } from "./helpers";
 
 /** Step 4: returns/exchanges, contact messages, saved wishlists, role grid, sales report. Rolled back per test. */
 let shopper: string;
@@ -17,13 +18,39 @@ let productId: string;
 beforeAll(async () => {
   [shopper, other] = await Promise.all([createUser("returns-shopper"), createUser("returns-other")]);
   [orders, support, owner, adminUser, analyst] = await Promise.all([createStaff("order_manager"), createStaff("support_agent"), createStaff("super_admin"), createStaff("admin"), createStaff("analyst")]);
-  const [row] = await admin<{ order_id: string; id: string; quantity: number }>(`select order_id, id, quantity from public.order_items order by created_at limit 1`);
-  orderId = row!.order_id;
-  itemId = row!.id;
-  itemQty = row!.quantity;
-  productId = (await admin<{ id: string }>(`select id from public.products where status = 'active' limit 1`))[0]!.id;
+  // An order of our own with one line, so the suite does not depend on orders left by other test files.
+  const variant = await oneVariant("p.status = 'active'");
+  productId = variant.product_id;
+  const [order] = await admin<{ id: string }>(
+    `insert into public.orders (user_id, idempotency_key, customer_name, customer_phone, shipping_address,
+       subtotal_minor, total_minor, payment_method, payment_status, is_demo)
+     values ($1, $2, 'Returns Test', '+8801712345678', '{"district":"Dhaka"}', 2000, 2000, 'cod', 'cod_pending', true)
+     returning id`,
+    [shopper, `test-${randomUUID()}`],
+  );
+  orderId = order!.id;
+  itemQty = 2;
+  const [item] = await admin<{ id: string }>(
+    `insert into public.order_items (order_id, variant_id, product_title, sku, size, color, unit_price_minor, quantity, line_total_minor)
+     select $1, v.id, p.title, v.sku::text, v.size, v.color, 1000, $3, 1000 * $3
+       from public.product_variants v join public.products p on p.id = v.product_id where v.id = $2
+     returning id`,
+    [orderId, variant.id, itemQty],
+  );
+  itemId = item!.id;
 });
 afterAll(async () => {
+  // order_items and order_status_events are append-only: skip their triggers on one connection to clean up.
+  const client = await pool.connect();
+  try {
+    await client.query(`set session_replication_role = replica`);
+    await client.query(`delete from public.order_items where order_id = $1`, [orderId]);
+    await client.query(`delete from public.order_status_events where order_id = $1`, [orderId]);
+    await client.query(`delete from public.orders where id = $1`, [orderId]);
+    await client.query(`set session_replication_role = origin`);
+  } finally {
+    client.release();
+  }
   await deleteUsers([shopper, other, orders, support, owner, adminUser, analyst]);
   await pool.end();
 });
