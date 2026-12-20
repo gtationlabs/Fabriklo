@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_CARDS, DEFAULT_FOOTER, DEFAULT_HEADER, DEFAULT_HOME, HOME_SECTION_IDS,
+  DEFAULT_CARDS, DEFAULT_FOOTER, DEFAULT_HEADER, DEFAULT_HOME, HOME_SECTION_IDS, upgradeHomeConfig,
   cardConfigSchema, cardDataAttributes, footerConfigSchema, headerConfigSchema, homeConfigSchema, readConfig,
 } from "@/lib/cms/storefront-config";
 
@@ -29,6 +29,18 @@ describe("frontend editor settings", () => {
     const dup = { ...DEFAULT_HOME, sections: HOME_SECTION_IDS.map(() => ({ id: "rail", visible: true })) };
     expect(homeConfigSchema.safeParse(dup).success).toBe(false);
     expect(homeConfigSchema.safeParse({ ...DEFAULT_HOME, sections: DEFAULT_HOME.sections.slice(1) }).success).toBe(false);
+  });
+  it("adds sections that are newer than a saved home config, keeping its order and titles", () => {
+    const saved = {
+      ...DEFAULT_HOME,
+      featured_title: "Our picks",
+      sections: DEFAULT_HOME.sections.filter((s) => s.id !== "colour_drop").reverse().map((s) => ({ ...s, visible: s.id !== "rail" })),
+    };
+    const upgraded = readConfig(homeConfigSchema, upgradeHomeConfig(saved), DEFAULT_HOME);
+    expect(upgraded.featured_title).toBe("Our picks");
+    expect(upgraded.sections.map((s) => s.id)).toEqual(["reviews", "new_arrivals", "featured", "departments", "colour_drop", "rail", "virtualfit"]);
+    expect(upgraded.sections.find((s) => s.id === "rail")?.visible).toBe(false);
+    expect(upgradeHomeConfig(null)).toBeNull();
   });
   it("falls back to defaults for stored junk", () => {
     expect(readConfig(cardConfigSchema, { ratio: "16/9" }, DEFAULT_CARDS)).toEqual(DEFAULT_CARDS);
