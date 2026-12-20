@@ -24,7 +24,7 @@ beforeAll(async () => {
   const [order] = await admin<{ id: string }>(
     `insert into public.orders (user_id, idempotency_key, customer_name, customer_phone, shipping_address,
        subtotal_minor, total_minor, payment_method, payment_status, is_demo)
-     values ($1, $2, 'Returns Test', '+8801712345678', '{"district":"Dhaka"}', 2000, 2000, 'cod', 'cod_pending', true)
+     values ($1, $2, 'Returns Test', '+8801712345678', '{"district":"Dhaka"}', 200000, 200000, 'cod', 'cod_pending', true)
      returning id`,
     [shopper, `test-${randomUUID()}`],
   );
@@ -32,7 +32,7 @@ beforeAll(async () => {
   itemQty = 2;
   const [item] = await admin<{ id: string }>(
     `insert into public.order_items (order_id, variant_id, product_title, sku, size, color, unit_price_minor, quantity, line_total_minor)
-     select $1, v.id, p.title, v.sku::text, v.size, v.color, 1000, $3, 1000 * $3
+     select $1, v.id, p.title, v.sku::text, v.size, v.color, 100000, $3, 100000 * $3
        from public.product_variants v join public.products p on p.id = v.product_id where v.id = $2
      returning id`,
     [orderId, variant.id, itemQty],
