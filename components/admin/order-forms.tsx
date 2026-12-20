@@ -6,7 +6,7 @@ import { FormMessage, inputCls } from "@/components/admin/form-bits";
 import { label, NEEDS_REASON } from "@/lib/orders/labels";
 
 const idle: OrderActionState = { ok: false, message: null };
-const btn = "rounded bg-espresso px-3 py-2 text-sm text-cream hover:bg-charcoal disabled:opacity-60";
+const btn = "rounded bg-bronze-strong px-3 py-2 text-sm text-cream hover:bg-bronze-deep disabled:opacity-60";
 
 export function TransitionForm({
   orderId,

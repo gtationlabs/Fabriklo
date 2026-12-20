@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SecondAuthenticator } from "@/components/admin/second-authenticator";
 import { ShieldCheck } from "lucide-react";
 import { ActionForm } from "@/components/admin/action-form";
 import { Badge, SettingsPanel, SettingsRow } from "@/components/admin/ui";
@@ -43,7 +44,7 @@ export default async function SecuritySettings() {
           </ActionForm>
         ) : null}
       </SettingsRow>
-      <SettingsRow title="Authenticator app" description="Used when two-step sign-in is on. A super admin can reset it from the Staff page if you lose your phone.">
+      <SettingsRow title="Authenticator apps" description="Used when two-step sign-in is on. Add a second one (a backup phone or a password manager) so losing one device doesn't lock you out. A super admin can also reset yours from the Staff page.">
         {totp.length ? (
           <ul className="space-y-2 text-sm">
             {totp.map((f) => (
@@ -54,6 +55,7 @@ export default async function SecuritySettings() {
             ))}
           </ul>
         ) : <Badge tone="bad">No verified authenticator</Badge>}
+        {totp.length ? <SecondAuthenticator factors={totp.map((f, i) => ({ id: f.id, name: f.friendly_name || `Authenticator ${i + 1}` }))} /> : null}
       </SettingsRow>
       <SettingsRow title="Sessions" description="Signed in on a shared or lost device? Sign out everywhere except here.">
         <ActionForm action={signOutOtherSessions} label="Sign out other sessions" submitLabel="Sign out other devices" danger confirm="Sign out every other device?" />

@@ -24,7 +24,7 @@ export default async function NewsletterPage({ searchParams }: PageProps<"/admin
       </div>
       <nav className="flex gap-2 text-sm" aria-label="Status">
         {["subscribed", "pending", "unsubscribed"].map((s) => (
-          <Link key={s} href={`/admin/marketing/newsletter?status=${s}`} className={`rounded-full px-3 py-1 ${s === status ? "bg-espresso text-cream" : "bg-sand"}`}>{s}</Link>
+          <Link key={s} href={`/admin/marketing/newsletter?status=${s}`} className={`rounded-full px-3 py-1 ${s === status ? "bg-bronze-strong text-cream" : "bg-sand"}`}>{s}</Link>
         ))}
         <span className="self-center text-muted">{count ?? 0} total</span>
       </nav>

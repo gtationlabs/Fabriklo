@@ -39,7 +39,7 @@ export default async function PaymentResultPage({ searchParams }: PageProps<"/or
     const order = await trackOrder(receipt.orderNumber, receipt.token);
     return (
       <div className="catalog-skin bg-white"><div className="mx-auto max-w-2xl px-4 pb-20 pt-12 sm:px-6 md:pt-16">
-        <p className="text-sm font-medium uppercase tracking-widest text-bronze">Thank you</p>
+        <p className="text-sm font-medium uppercase tracking-widest text-bronze-strong">Thank you</p>
         <h1 className="mt-2 text-[22px] font-medium uppercase tracking-[0.14em] text-ink md:text-[26px]" data-testid="payment-headline">Payment received</h1>
         <p className="mt-3 text-muted">
           {formatBDT(state.total_minor)} was paid{state.last_attempt?.provider === "mock" ? " through the sandbox mock gateway (no real money moved)" : ""}. We&apos;ll confirm your order and dispatch it soon.
@@ -62,7 +62,7 @@ export default async function PaymentResultPage({ searchParams }: PageProps<"/or
         <p className="mt-3 text-muted">
           Order {state.order_number} was not paid in time, so the items were released back to stock. Nothing was charged. You can order again from the shop.
         </p>
-        <Link href="/shop" className="mt-6 inline-block rounded bg-espresso px-5 py-2.5 text-cream">Back to the shop</Link>
+        <Link href="/shop" className="mt-6 inline-block rounded bg-bronze-strong px-5 py-2.5 text-cream">Back to the shop</Link>
       </div></div>
     );
   }
@@ -85,7 +85,7 @@ export default async function PaymentResultPage({ searchParams }: PageProps<"/or
       <div className="mt-6 flex flex-wrap gap-3">
         {offer ? (
           <form method="post" action="/order/payment/retry">
-            <button type="submit" className="rounded bg-espresso px-5 py-2.5 font-medium text-cream hover:bg-charcoal">
+            <button type="submit" className="rounded bg-bronze-strong px-5 py-2.5 font-medium text-cream hover:bg-bronze-deep">
               {pending ? "Start payment again" : "Try paying again"}
             </button>
           </form>

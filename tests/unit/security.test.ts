@@ -4,7 +4,7 @@ vi.mock("@/lib/env", () => ({ publicEnv: { NEXT_PUBLIC_SITE_URL: "https://shop.e
 
 import { __resetRateLimitsForTests, rateLimit } from "@/lib/security/rate-limit";
 import { clientIp, isSameOrigin } from "@/lib/security/request";
-import { visibleNav } from "@/lib/auth/permissions";
+import { activeHref, flattenMenu, visibleMenu } from "@/lib/admin/nav";
 import { friendlyDbError } from "@/lib/db-errors";
 
 describe("rate limiter", () => {
@@ -36,11 +36,24 @@ describe("request origin checks", () => {
 
 describe("admin navigation", () => {
   it("is filtered by permission (cosmetic; server re-checks)", () => {
-    const labels = visibleNav(["orders.read", "customers.read", "products.read"]).map((n) => n.label);
-    expect(labels).toContain("Products");
+    const menu = visibleMenu(["orders.read", "customers.read", "products.read"]);
+    const labels = flattenMenu(menu).map((n) => n.label);
+    expect(labels).toContain("All products");
     expect(labels).toContain("Orders");
     expect(labels).not.toContain("Inventory");
-    expect(labels).not.toContain("Staff");
+    expect(labels).not.toContain("Team members");
+    // Groups with nothing visible disappear entirely.
+    expect(menu.map((m) => m.label)).not.toContain("Users and roles");
+    expect(menu.map((m) => m.label)).toContain("Settings");
+  });
+  it("highlights the most specific link for a path", () => {
+    const links = flattenMenu(visibleMenu(["products.read", "products.write", "marketing.read"]));
+    expect(activeHref("/admin", links)).toBe("/admin");
+    expect(activeHref("/admin/products/new", links)).toBe("/admin/products/new");
+    expect(activeHref("/admin/products/abc", links)).toBe("/admin/products");
+    expect(activeHref("/admin/marketing/coupons/1", links)).toBe("/admin/marketing/coupons");
+    expect(activeHref("/admin/marketing/campaigns", links)).toBe("/admin/marketing/campaigns");
+    expect(activeHref("/admin/settings/appearance", links)).toBe("/admin/settings/appearance");
   });
 });
 

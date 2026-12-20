@@ -67,7 +67,7 @@ export function ConsentBanner({ hasTags }: { hasTags: boolean }) {
             <>
               <button type="button" onClick={() => save({ analytics: false, marketing: false })} className="rounded-[4px] border border-ink px-4 py-2 text-sm font-medium">Essential only</button>
               <button type="button" onClick={() => setChoosing(true)} className="rounded-[4px] border border-neutral-300 px-4 py-2 text-sm">Choose</button>
-              <button type="button" onClick={() => save({ analytics: true, marketing: true })} className="rounded-[4px] bg-ink px-4 py-2 text-sm font-medium text-white">Accept all</button>
+              <button type="button" onClick={() => save({ analytics: true, marketing: true })} className="rounded-[4px] bg-bronze-strong px-4 py-2 text-sm font-medium text-white hover:bg-bronze-deep">Accept all</button>
             </>
           )}
         </div>

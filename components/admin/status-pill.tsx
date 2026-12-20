@@ -15,7 +15,8 @@ const TONES: Record<string, string> = {
 
 export function StatusPill({ status }: { status: string }) {
   return (
-    <span className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-xs ${TONES[status] ?? "bg-sand text-espresso"}`}>
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${TONES[status] ?? "bg-sand/70 text-espresso"}`}>
+      <span aria-hidden className="size-1.5 rounded-full bg-current opacity-70" />
       {label(status)}
     </span>
   );

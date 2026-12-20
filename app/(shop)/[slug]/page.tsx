@@ -1,3 +1,5 @@
+import { ContactForm } from "@/components/shop/contact-form";
+import { Turnstile } from "@/components/security/turnstile";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -71,6 +73,7 @@ export default async function CmsPageRoute({ params }: PageProps<"/[slug]">) {
       {page.kind === "legal" && page.published_at ? <p className="mb-6 text-[13px] text-neutral-600">Last updated {dateFmt.format(new Date(page.published_at))}</p> : null}
       {page.slug === "contact" ? <ContactCards /> : null}
       <Blocks blocks={page.blocks} />
+      {page.slug === "contact" ? <ContactForm challenge={<Turnstile action="contact" />} /> : null}
       {page.slug === "size-guide" ? <SizeChart /> : null}
     </article>
   );

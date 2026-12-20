@@ -13,7 +13,7 @@ function Steps({ step }: { step: number }) {
         const done = i <= step;
         return (
           <li key={s} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-2">
-            <span className={`h-1.5 rounded-full ${done ? "bg-ink" : "bg-neutral-200"}`} aria-hidden />
+            <span className={`h-1.5 rounded-full ${done ? "bg-bronze-strong" : "bg-neutral-200"}`} aria-hidden />
             <span className={`text-[12px] ${done ? "font-medium text-ink" : "text-neutral-500"}`}>
               {s}
               <span className="sr-only">{done ? " (done)" : " (not yet)"}</span>
@@ -33,7 +33,7 @@ export function OrderTracking({ order }: { order: TrackedOrder }) {
         <h2 id="track-heading" className="text-[20px] font-semibold tracking-wide text-ink">
           {order.order_number}
         </h2>
-        <p className="rounded-full bg-espresso px-3 py-1 text-sm text-cream" data-testid="order-headline">
+        <p className="rounded-full bg-bronze-strong px-3 py-1 text-sm text-white" data-testid="order-headline">
           {customerHeadline(order)}
         </p>
       </div>

@@ -134,7 +134,7 @@ export function PurchaseOrderForm({ draft, warehouses, canCost }: { draft: Purch
       </div>
       <LinesEditor initial={draft.lines} withCost canCost={canCost} />
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">{pending ? "Saving…" : draft.id ? "Save draft" : "Create draft"}</button>
+        <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">{pending ? "Saving…" : draft.id ? "Save draft" : "Create draft"}</button>
         <FormMessage state={state} />
       </div>
     </form>
@@ -154,7 +154,7 @@ export function StatusForm({ label, confirm, action, reasonLabel, danger, idempo
     >
       {idempotencyKey ? <input type="hidden" name="idempotency_key" value={idempotencyKey} /> : null}
       {reasonLabel ? <input name="reason" placeholder={reasonLabel} maxLength={500} className={`${inputCls} w-56`} aria-label={reasonLabel} /> : null}
-      <button type="submit" disabled={pending} data-testid={testId} className={`rounded px-4 py-2 text-sm font-medium disabled:opacity-60 ${danger ? "border border-danger text-danger" : "bg-espresso text-cream"}`}>{pending ? "Working…" : label}</button>
+      <button type="submit" disabled={pending} data-testid={testId} className={`rounded px-4 py-2 text-sm font-medium disabled:opacity-60 ${danger ? "border border-danger text-danger" : "bg-bronze-strong text-cream"}`}>{pending ? "Working…" : label}</button>
       <FormMessage state={state} />
     </form>
   );
@@ -198,7 +198,7 @@ export function ReceiveForm({ poId, lines, idempotencyKey, canCost }: { poId: st
         </tbody>
       </table>
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">{pending ? "Receiving…" : "Receive into stock"}</button>
+        <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">{pending ? "Receiving…" : "Receive into stock"}</button>
         <FormMessage state={state} />
       </div>
     </form>
@@ -231,7 +231,7 @@ export function TransferForm({ draft, warehouses }: { draft: TransferDraft; ware
       </div>
       <LinesEditor initial={draft.lines} withCost={false} canCost={false} />
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={pending} className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">{pending ? "Saving…" : draft.id ? "Save draft" : "Create draft"}</button>
+        <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream disabled:opacity-60">{pending ? "Saving…" : draft.id ? "Save draft" : "Create draft"}</button>
         <FormMessage state={state} />
       </div>
     </form>

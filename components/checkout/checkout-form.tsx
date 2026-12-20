@@ -523,7 +523,7 @@ export function CheckoutForm({
         <button
           type="submit"
           disabled={submitting || quoting}
-          className="mt-6 w-full rounded bg-espresso px-5 py-3 font-medium text-cream hover:bg-charcoal disabled:cursor-wait disabled:opacity-70"
+          className="mt-6 w-full rounded bg-bronze-strong px-5 py-3 font-medium text-cream hover:bg-bronze-deep disabled:cursor-wait disabled:opacity-70"
         >
           {submitting ? (paymentMethod === "cod" ? "Placing order…" : "Starting payment…") : paymentMethod === "cod" ? "Place order (cash on delivery)" : "Continue to payment"}
         </button>

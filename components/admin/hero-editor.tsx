@@ -14,7 +14,7 @@ import type { HeroSettings } from "@/lib/cms/hero";
 import { HERO_IMAGES, heroSrcSet } from "@/lib/cms/hero-media";
 
 const idle: HeroActionState = { ok: false, message: null };
-const btn = "rounded bg-espresso px-3 py-2 text-sm text-cream hover:bg-charcoal disabled:opacity-60";
+const btn = "rounded bg-bronze-strong px-3 py-2 text-sm text-cream hover:bg-bronze-deep disabled:opacity-60";
 const dateFmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dhaka" });
 
 export function SceneEditor({ scene, index }: { scene: DraftScene; index: number }) {
@@ -149,7 +149,7 @@ export function PublishForm() {
         What changed? (optional)
         <input name="note" defaultValue={state.values?.note ?? ""} maxLength={200} className={inputCls} />
       </label>
-      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream hover:bg-espresso disabled:opacity-60">
+      <button type="submit" disabled={pending} className="rounded bg-bronze-strong px-4 py-2 text-sm font-medium text-cream hover:bg-bronze-deep disabled:opacity-60">
         {pending ? "Publishing…" : "Publish draft"}
       </button>
       <div className="w-full"><FormMessage state={state} /></div>

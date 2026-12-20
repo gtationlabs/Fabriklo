@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import * as OTPAuth from "otpauth";
-import { createTestUser, deleteTestUser } from "./helpers";
+import { createTestUser, deleteTestUser, openAdminMenu } from "./helpers";
 
 const created: string[] = [];
 test.afterAll(async () => {
@@ -132,8 +132,8 @@ test.describe("staff vertical slice", () => {
     await page.getByLabel("Authentication code").fill(totp(secret));
     await page.getByRole("button", { name: "Verify" }).click();
     await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
-    const nav = page.getByRole("navigation", { name: "Admin" });
-    await expect(nav.getByRole("link", { name: "Products" })).toBeVisible();
+    const nav = await openAdminMenu(page);
+    await expect(nav.getByRole("link", { name: "All products" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Inventory" })).toHaveCount(0);
     await page.goto("/admin/inventory");
     await expect(page).toHaveURL(/denied=inventory\.read/);

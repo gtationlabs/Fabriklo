@@ -82,16 +82,16 @@ export function StorePage({
 export function Panel({ title, children, className = "", tone = "white" }: { title?: ReactNode; children: ReactNode; className?: string; tone?: "white" | "mist" }) {
   return (
     <section className={`rounded-[6px] border border-neutral-200 p-5 md:p-6 ${tone === "mist" ? "bg-mist" : "bg-white"} ${className}`}>
-      {title ? <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink">{title}</h2> : null}
+      {title ? <h2 className="mb-4 text-[13px] font-semibold uppercase tracking-[0.14em] text-bronze-strong">{title}</h2> : null}
       {children}
     </section>
   );
 }
 
 export const btnPrimary =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-ink px-6 text-[14px] font-medium text-white transition hover:bg-neutral-800 disabled:opacity-60";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-[4px] bg-bronze-strong px-6 text-[14px] font-medium text-white transition hover:bg-bronze-deep disabled:opacity-60";
 export const btnOutline =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-[4px] border border-ink px-6 text-[14px] text-ink transition hover:bg-ink hover:text-white";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-[4px] border border-bronze-strong px-6 text-[14px] text-bronze-strong transition hover:bg-bronze-strong hover:text-white";
 
 /** Empty state: icon, message and a way forward. */
 export function EmptyState({ icon, title, children, action }: { icon?: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {

@@ -18,10 +18,10 @@ export function DepartmentRows({ departments, brand }: { departments: Department
         return (
           <section key={row.key} aria-labelledby={headingId} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-10" data-testid={`department-${row.key}`}>
             <div className="mb-5 flex items-end justify-between gap-4 md:mb-7">
-              <h2 id={headingId} className="text-[28px] font-normal leading-none tracking-tight md:text-[34px]">
+              <h2 id={headingId} className="brand-title text-[28px] font-normal leading-none tracking-tight md:text-[34px]">
                 {row.title}
               </h2>
-              <Link href={row.href} className="mb-1 text-[11px] font-medium underline underline-offset-2 hover:no-underline">
+              <Link href={row.href} className="mb-1 text-[11px] font-medium text-bronze-strong underline decoration-bronze decoration-2 underline-offset-4 hover:no-underline">
                 Explore All<span className="sr-only"> {row.title}</span>
               </Link>
             </div>

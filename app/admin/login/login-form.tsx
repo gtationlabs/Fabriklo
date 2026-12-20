@@ -17,7 +17,7 @@ export function LoginForm({ challenge }: { challenge?: React.ReactNode }) {
       </div>
       {challenge}
       {state.error ? <p role="alert" className="text-sm text-danger">{state.error}</p> : null}
-      <button type="submit" disabled={pending} className="w-full rounded bg-espresso px-4 py-2.5 font-medium text-cream disabled:opacity-60">
+      <button type="submit" disabled={pending} className="w-full rounded bg-bronze-strong px-4 py-2.5 font-medium text-cream disabled:opacity-60">
         {pending ? "Signing in…" : "Sign in"}
       </button>
     </form>

@@ -27,7 +27,7 @@ export default async function RulesPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h1 className="font-display text-2xl font-semibold text-espresso">Automation rules</h1>
-        {canManage ? <Link href="/admin/marketing/rules/new" className="rounded bg-espresso px-4 py-2 text-sm text-cream">New rule</Link> : null}
+        {canManage ? <Link href="/admin/marketing/rules/new" className="rounded bg-bronze-strong px-4 py-2 text-sm text-cream">New rule</Link> : null}
       </div>
       <p className="text-xs text-muted">Trigger → conditions → one action. Each rule runs at most once per event; dry-run rules record decisions without sending. Marketing messages are suppressed for anyone not opted in.</p>
       <table className="w-full text-sm" data-testid="rules-table">

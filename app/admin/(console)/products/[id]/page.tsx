@@ -8,6 +8,8 @@ import { AddVariantForm, VariantRow, type VariantRowData } from "@/components/ad
 import { requireStaff } from "@/lib/auth/staff";
 import { compareSizes } from "@/lib/catalog/sizes";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { ActionForm } from "@/components/admin/action-form";
+import { setProductFabrics } from "../../fabrics/actions";
 import { addVariant, adjustStock, updateProduct, updateVariant } from "../actions";
 
 export default async function EditProductPage({ params, searchParams }: PageProps<"/admin/products/[id]">) {
@@ -55,6 +57,18 @@ export default async function EditProductPage({ params, searchParams }: PageProp
       .map((b) => ({ warehouse_id: b.warehouse_id, warehouse: b.warehouse?.name ?? "", on_hand: b.on_hand, reserved: b.reserved })),
   }));
   const canWrite = can("products.write");
+  const [{ data: fabricRows }, { data: linkRows }] = await Promise.all([
+    supabase.from("fabrics").select("id, name, parent_id, is_active").order("position").order("name"),
+    supabase.from("product_fabrics").select("fabric_id").eq("product_id", id),
+  ]);
+  type F = { id: string; name: string; parent_id: string | null; is_active: boolean };
+  const allFabrics = (fabricRows ?? []) as F[];
+  const fabricName = new Map(allFabrics.map((f) => [f.id, f.name]));
+  const linked = new Set(((linkRows ?? []) as { fabric_id: string }[]).map((l) => l.fabric_id));
+  const fabricChoices = allFabrics
+    .filter((f) => f.is_active || linked.has(f.id))
+    .map((f) => ({ id: f.id, label: f.parent_id ? `${fabricName.get(f.parent_id) ?? ""} › ${f.name}` : f.name }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 
   return (
     <div className="space-y-10">
@@ -93,6 +107,31 @@ export default async function EditProductPage({ params, searchParams }: PageProp
       <section aria-labelledby="tryon-heading" className="max-w-3xl">
         <h2 id="tryon-heading" className="mb-2 text-lg font-semibold text-espresso">AI try-on</h2>
         {canWrite ? <GarmentForm productId={product.id} current={garment ?? null} /> : <p className="text-sm text-muted">{garment ? "Garment reference set." : "No garment reference."}</p>}
+      </section>
+
+      <section aria-labelledby="fabrics-heading" className="max-w-3xl">
+        <h2 id="fabrics-heading" className="mb-2 text-lg font-semibold text-espresso">Fabrics</h2>
+        {fabricChoices.length === 0 ? (
+          <p className="text-sm text-muted">
+            No fabrics yet. Add them under <Link href="/admin/fabrics" className="underline">Catalogue → Fabrics</Link>.
+          </p>
+        ) : canWrite ? (
+          <ActionForm action={setProductFabrics.bind(null, product.id)} label="Product fabrics" submitLabel="Save fabrics">
+            <fieldset>
+              <legend className="mb-2 text-sm text-muted">Tick what this piece is made of (up to 6). The shop shows each fabric&apos;s weight, care and options.</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {fabricChoices.map((f) => (
+                  <label key={f.id} className="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm">
+                    <input type="checkbox" name="fabric_id" value={f.id} defaultChecked={linked.has(f.id)} className="accent-bronze-strong" />
+                    {f.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </ActionForm>
+        ) : (
+          <p className="text-sm text-muted">{fabricChoices.filter((f) => linked.has(f.id)).map((f) => f.label).join(", ") || "No fabrics linked."}</p>
+        )}
       </section>
 
       <section aria-labelledby="variants-heading">

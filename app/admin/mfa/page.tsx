@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { Logo } from "@/components/brand/logo";
 import { getStaffState } from "@/lib/auth/staff";
 import { signOut } from "../login/actions";
 import { MfaFlow } from "./mfa-flow";
@@ -15,6 +16,7 @@ export default async function MfaPage() {
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm rounded-lg border border-line bg-white p-8 shadow-sm">
+        <Logo variant="mark" height={44} alt="Fabriklo" className="mb-4" />
         <h1 className="font-display text-2xl font-semibold text-espresso">
           {state.hasVerifiedFactor ? "Verify it's you" : "Set up two-factor authentication"}
         </h1>

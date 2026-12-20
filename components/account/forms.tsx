@@ -6,7 +6,7 @@ import { Message, input } from "@/components/account/auth-forms";
 import type { Address, Customer } from "@/lib/account/session";
 
 const idle: AccountState = { ok: false, message: null };
-const btn = "rounded bg-espresso px-5 py-2.5 text-sm font-medium text-cream hover:bg-charcoal disabled:opacity-60";
+const btn = "rounded bg-bronze-strong px-5 py-2.5 text-sm font-medium text-cream hover:bg-bronze-deep disabled:opacity-60";
 
 export function ProfileForm({ customer }: { customer: Customer }) {
   const [state, action, pending] = useActionState(updateProfile, idle);

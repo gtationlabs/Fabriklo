@@ -20,7 +20,7 @@ describe("theme tokens", () => {
   it("emits only CSS custom properties built from validated values", () => {
     const css = themeCss({ ...DEFAULT_THEME, fonts: { display: "playfair", body: "manrope" }, radius: "lg" });
     expect(css.startsWith(":root{")).toBe(true);
-    expect(css).toContain("--color-bronze-strong:#7c521f");
+    expect(css).toContain("--color-bronze-strong:#0a624a");
     expect(css).toContain("--font-display:var(--font-playfair)");
     expect(css).toContain("--font-body:var(--font-manrope)");
     expect(css).toContain("--ui-radius-sm:1.000rem");

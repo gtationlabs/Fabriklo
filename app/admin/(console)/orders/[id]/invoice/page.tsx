@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Logo } from "@/components/brand/logo";
 import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/admin/print-button";
 import { requireStaff } from "@/lib/auth/staff";
@@ -40,7 +41,7 @@ export default async function InvoicePage({ params, searchParams }: PageProps<"/
       <div className="mb-6 flex justify-end gap-2 print:hidden"><PrintButton /></div>
       <header className="flex flex-wrap items-start justify-between gap-6 border-b border-ink pb-5">
         <div>
-          <p className="font-display text-3xl font-semibold tracking-wide">{identity.name.toUpperCase()}</p>
+          <Logo variant="horizontal" height={44} alt={identity.name} priority className="mb-2" />
           {inv.legal_name ? <p>{inv.legal_name}</p> : null}
           {contact?.address ? <p>{contact.address}</p> : null}
           <p>{[contact?.phone, contact?.email].filter(Boolean).join(" · ")}</p>

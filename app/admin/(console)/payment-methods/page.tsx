@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Banknote, CreditCard } from "lucide-react";
+import { Banknote, CreditCard, Wallet } from "lucide-react";
 import { CodForm, OnlineForm } from "@/components/admin/settings-forms";
 import { Badge, Card, PageHeader } from "@/components/admin/ui";
 import { requireStaff } from "@/lib/auth/staff";
@@ -9,6 +9,11 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { nowMs } from "@/lib/time";
 
 export const metadata: Metadata = { title: "Payment methods" };
+
+const DIRECT_WALLETS = [
+  { id: "bkash", label: "bKash", keys: ["BKASH_APP_KEY", "BKASH_APP_SECRET", "BKASH_USERNAME", "BKASH_PASSWORD"] },
+  { id: "nagad", label: "Nagad", keys: ["NAGAD_MERCHANT_ID", "NAGAD_PUBLIC_KEY", "NAGAD_PRIVATE_KEY"] },
+] as const;
 
 export default async function PaymentMethodsPage() {
   await requireStaff("settings.manage");
@@ -42,6 +47,17 @@ export default async function PaymentMethodsPage() {
           <p className="mb-4 text-xs text-muted">Cards, bKash, Nagad, Rocket and bank transfer through SSLCOMMERZ. Needs <code>SSLCOMMERZ_STORE_ID</code> and <code>SSLCOMMERZ_STORE_PASSWORD</code> on the server; <code>SSLCOMMERZ_SANDBOX=false</code> switches to live.</p>
           <OnlineForm online={online} />
         </Card>
+      </div>
+      <div className="grid gap-6 lg:grid-cols-2" data-testid="direct-wallets">
+        {DIRECT_WALLETS.map((w) => {
+          const missing = w.keys.filter((k) => !process.env[k]);
+          return (
+            <Card key={w.id} title={`${w.label} merchant gateway`} icon={<Wallet className="size-5" aria-hidden />} description="Direct wallet checkout, without SSLCOMMERZ in between.">
+              <div className="mb-3 flex flex-wrap gap-2"><Badge tone="neutral">Not connected</Badge>{missing.length ? <Badge tone="warn">Keys still needed: {missing.length}</Badge> : null}</div>
+              <p className="text-xs text-muted">Shoppers can already pay with {w.label} through SSLCOMMERZ. A direct {w.label} gateway is added once you have a {w.label} merchant account; it will need {w.keys.map((k) => <code key={k} className="mr-1 rounded bg-mist px-1 py-0.5 text-charcoal">{k}</code>)} on the server.</p>
+            </Card>
+          );
+        })}
       </div>
     </div>
   );

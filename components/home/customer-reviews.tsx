@@ -167,7 +167,7 @@ export function CustomerReviews({ reviews, sample }: { reviews: Testimonial[]; s
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
           <div>
             <p className="text-xs uppercase tracking-[0.25em] text-bronze-strong">Worn &amp; reviewed</p>
-            <h2 id="reviews-heading" className="mt-2 font-display text-4xl font-semibold text-espresso md:text-5xl">
+            <h2 id="reviews-heading" className="brand-title mt-2 font-display text-4xl font-semibold md:text-5xl">
               What customers say
             </h2>
 
@@ -207,7 +207,7 @@ export function CustomerReviews({ reviews, sample }: { reviews: Testimonial[]; s
                   type="button"
                   onClick={() => goTo(Math.max(1, active - 1))}
                   disabled={active === 1}
-                  className="rounded-full border border-espresso/30 px-4 py-2 text-sm font-medium text-espresso hover:bg-espresso hover:text-cream disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-espresso"
+                  className="rounded-full border border-bronze-strong/30 px-4 py-2 text-sm font-medium text-bronze-strong hover:bg-bronze-strong hover:text-cream disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-bronze-strong"
                 >
                   Previous review
                 </button>
@@ -215,7 +215,7 @@ export function CustomerReviews({ reviews, sample }: { reviews: Testimonial[]; s
                   type="button"
                   onClick={() => goTo(Math.min(n, active + 1))}
                   disabled={active === n}
-                  className="rounded-full border border-espresso/30 px-4 py-2 text-sm font-medium text-espresso hover:bg-espresso hover:text-cream disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-espresso"
+                  className="rounded-full border border-bronze-strong/30 px-4 py-2 text-sm font-medium text-bronze-strong hover:bg-bronze-strong hover:text-cream disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-bronze-strong"
                 >
                   Next review
                 </button>

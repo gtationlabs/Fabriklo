@@ -39,7 +39,7 @@ export default async function MockGatewayPage({ params }: PageProps<"/pay/mock/[
       </dl>
       {!open ? <p className="mt-4 text-sm text-muted">This attempt is already closed.</p> : null}
       <div className="mt-6 grid gap-3">
-        <OutcomeButton tranId={tx.tran_id} open={open} outcome="valid" label="Simulate successful payment" cls="bg-espresso text-cream hover:bg-charcoal" />
+        <OutcomeButton tranId={tx.tran_id} open={open} outcome="valid" label="Simulate successful payment" cls="bg-bronze-strong text-cream hover:bg-bronze-deep" />
         <OutcomeButton tranId={tx.tran_id} open={open} outcome="failed" label="Simulate failed payment" cls="border border-line bg-white text-espresso hover:bg-cream" />
         <OutcomeButton tranId={tx.tran_id} open={open} outcome="cancelled" label="Simulate cancel (go back)" cls="border border-line bg-white text-espresso hover:bg-cream" />
       </div>

@@ -22,7 +22,7 @@ export function SizeChart() {
       </p>
       <div className="mt-4 overflow-x-auto rounded-[6px] border border-neutral-200">
         <table className="w-full min-w-[420px] text-left text-[13px]">
-          <thead className="bg-ink text-white">
+          <thead className="bg-bronze-strong text-white">
             <tr>
               {["Size", "Chest", "Waist", "Length"].map((h) => (
                 <th key={h} scope="col" className="px-4 py-3 font-medium">

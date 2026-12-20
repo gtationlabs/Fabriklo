@@ -2,13 +2,14 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.describe("storefront", () => {
-  test("home opens on the picture slider with the try-on arc right below it", async ({ page }) => {
+  test("home opens on the banner slider with the try-on arc right below it", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeAttached();
     const hero = page.getByTestId("hero-slider");
-    await expect(hero.locator('[data-slide="1"] img')).toHaveAttribute("src", /\/assets\/store\/store-01\.webp|site-media/);
-    // Image only: no visible heading or paragraph text on the slides.
-    await expect(hero.locator("[data-slide] :is(h2, h3, p)")).toHaveCount(0);
+    await expect(hero.locator('[data-slide="1"] img')).toHaveAttribute("src", /\/assets\/hero\/banner-01\.webp|site-media/);
+    // Each banner carries a title and an outlined button; the old store renders are gone.
+    await expect(hero.locator('[data-slide="1"] h2')).toBeVisible();
+    await expect(hero.locator('img[src*="/assets/store/"]')).toHaveCount(0);
     // The VirtualFit try-on section is the very next section after the hero.
     expect(await hero.evaluate((el) => el.nextElementSibling?.getAttribute("data-testid"))).toBe("virtualfit");
     await expect(page.getByTestId("product-card").first()).toBeVisible();

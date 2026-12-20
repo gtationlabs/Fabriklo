@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ImageIcon, Plus, Search } from "lucide-react";
+import { mediaUrl } from "@/lib/media/url";
 import { requireStaff } from "@/lib/auth/staff";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -13,13 +15,15 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
   const supabase = await createSupabaseServerClient();
   let query = supabase
     .from("products")
-    .select("id, title, slug, status, is_demo, updated_at, category:categories(name), variants:product_variants(count)")
+    .select("id, title, slug, status, is_demo, updated_at, category:categories(name), variants:product_variants(count), media:product_media(storage_path, position)")
+    .order("position", { referencedTable: "product_media", ascending: true })
+    .limit(1, { referencedTable: "product_media" })
     .order("updated_at", { ascending: false })
     .limit(100);
   if (status !== "all") query = query.eq("status", status);
   if (q) query = query.ilike("title", `%${q.replace(/[%_,()]/g, "")}%`);
   const { data, error } = await query;
-  type Row = { id: string; title: string; slug: string; status: string; is_demo: boolean; updated_at: string; category: { name: string } | null; variants: { count: number }[] };
+  type Row = { id: string; title: string; slug: string; status: string; is_demo: boolean; updated_at: string; category: { name: string } | null; variants: { count: number }[]; media: { storage_path: string }[] };
   const rows = (data ?? []) as unknown as Row[];
 
   return (
@@ -30,27 +34,30 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
           <p className="text-sm text-muted">{rows.length} shown</p>
         </div>
         {staff.permissions.includes("products.write") ? (
-          <Link href="/admin/products/new" className="rounded bg-espresso px-4 py-2 text-sm font-medium text-cream">
-            New product
+          <Link href="/admin/products/new" className="inline-flex items-center gap-2 rounded-lg bg-bronze-strong px-4 py-2 text-sm font-medium text-cream shadow-sm hover:bg-bronze-deep">
+            <Plus className="size-4" aria-hidden /> New product
           </Link>
         ) : null}
       </header>
       <form className="flex flex-wrap gap-2" role="search">
         <label htmlFor="q" className="sr-only">Search products</label>
-        <input id="q" name="q" defaultValue={q} placeholder="Search by title" className="rounded border border-line bg-white px-3 py-2 text-sm" />
+        <span className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+          <input id="q" name="q" defaultValue={q} placeholder="Search by title" className="w-64 rounded-lg border border-line bg-white py-2 pl-9 pr-3 text-sm" />
+        </span>
         <label htmlFor="status" className="sr-only">Status</label>
-        <select id="status" name="status" defaultValue={status} className="rounded border border-line bg-white px-3 py-2 text-sm">
+        <select id="status" name="status" defaultValue={status} className="rounded-lg border border-line bg-white px-3 py-2 text-sm">
           {STATUSES.map((s) => (
             <option key={s} value={s}>{s[0]!.toUpperCase() + s.slice(1)}</option>
           ))}
         </select>
-        <button className="rounded border border-line bg-white px-3 py-2 text-sm">Filter</button>
+        <button className="rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-espresso hover:bg-mist">Filter</button>
       </form>
       {error ? <p role="alert" className="text-danger">Could not load products.</p> : null}
-      <div className="overflow-x-auto rounded-lg border border-line bg-white">
+      <div className="overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Products</caption>
-          <thead className="border-b border-line bg-cream text-xs uppercase tracking-wider text-muted">
+          <thead className="border-b border-line bg-cream/60 text-[11px] uppercase tracking-wider text-muted">
             <tr>
               <th scope="col" className="px-4 py-3">Title</th>
               <th scope="col" className="px-4 py-3">Category</th>
@@ -64,14 +71,19 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
               <tr><td colSpan={5} className="px-4 py-8 text-center text-muted">No products found.</td></tr>
             ) : rows.map((p) => (
               <tr key={p.id}>
-                <td className="px-4 py-3">
-                  <Link href={`/admin/products/${p.id}`} className="font-medium text-espresso hover:underline">{p.title}</Link>
-                  {p.is_demo ? <span className="ml-2 text-[10px] uppercase text-bronze-strong">demo</span> : null}
+                <td className="px-4 py-2.5">
+                  <span className="flex items-center gap-3">
+                    <Thumb path={p.media[0]?.storage_path} />
+                    <span className="min-w-0">
+                      <Link href={`/admin/products/${p.id}`} className="font-medium text-espresso hover:text-bronze-strong hover:underline">{p.title}</Link>
+                      {p.is_demo ? <span className="ml-2 rounded bg-bronze-strong/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-bronze-strong">demo</span> : null}
+                    </span>
+                  </span>
                 </td>
                 <td className="px-4 py-3">{p.category?.name ?? "—"}</td>
-                <td className="px-4 py-3">{p.variants[0]?.count ?? 0}</td>
+                <td className="px-4 py-3 tabular-nums">{p.variants[0]?.count ?? 0}</td>
                 <td className="px-4 py-3"><StatusPill status={p.status} /></td>
-                <td className="px-4 py-3 text-muted">{new Date(p.updated_at).toLocaleDateString("en-GB")}</td>
+                <td className="whitespace-nowrap px-4 py-3 text-muted">{dateFmt.format(new Date(p.updated_at))}</td>
               </tr>
             ))}
           </tbody>
@@ -81,7 +93,25 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
   );
 }
 
+const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Dhaka" });
+
+function Thumb({ path }: { path?: string }) {
+  return path ? (
+    // eslint-disable-next-line @next/next/no-img-element -- 40 px list thumbnail
+    <img src={mediaUrl(path)} alt="" width={40} height={40} loading="lazy" className="size-10 shrink-0 rounded-lg border border-line bg-cream object-cover" />
+  ) : (
+    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg border border-dashed border-line bg-paper text-muted">
+      <ImageIcon className="size-4" />
+    </span>
+  );
+}
+
 function StatusPill({ status }: { status: string }) {
-  const cls = status === "active" ? "bg-success/10 text-success" : status === "draft" ? "bg-bronze/10 text-bronze-strong" : "bg-charcoal/10 text-charcoal";
-  return <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${cls}`}>{status}</span>;
+  const cls = status === "active" ? "bg-success/10 text-success" : status === "draft" ? "bg-bronze/15 text-espresso" : "bg-charcoal/10 text-charcoal";
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium capitalize ${cls}`}>
+      <span aria-hidden className="size-1.5 rounded-full bg-current opacity-70" />
+      {status}
+    </span>
+  );
 }

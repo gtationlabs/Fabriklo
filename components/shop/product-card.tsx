@@ -39,7 +39,7 @@ export function ProductCard({ product, href }: { product: Card; href?: string })
       <div className="relative">
         <Link href={to} tabIndex={-1} aria-hidden className="block overflow-hidden rounded-[3px] bg-neutral-200">
           {image ? (
-            <div className="relative aspect-[4/5] w-full">
+            <div className="card-frame relative aspect-[4/5] w-full">
               <Image
                 src={mediaUrl(image)}
                 alt={product.image_alt ?? product.title}
@@ -49,19 +49,20 @@ export function ProductCard({ product, href }: { product: Card; href?: string })
               />
             </div>
           ) : (
-            <ProductArt title={product.title} hex={product.colors[0]?.hex} className="transition group-hover:brightness-95" />
+            <ProductArt title={product.title} hex={product.colors[0]?.hex} className="card-frame transition group-hover:brightness-95" />
           )}
         </Link>
         {onSale ? (
-          <span className="absolute left-3 top-3 rounded-[3px] bg-danger px-2.5 py-0.5 text-[11px] font-medium text-white">Sale</span>
+          <span data-card-part="sale" className="absolute left-3 top-3 rounded-[3px] bg-danger px-2.5 py-0.5 text-[11px] font-medium text-white">Sale</span>
         ) : null}
-        <WishlistButton product={product} className="absolute right-3 top-3" />
+        <div data-card-part="wish" className="absolute right-3 top-3"><WishlistButton product={product} /></div>
         <div className="absolute inset-x-3 bottom-3 flex gap-2 md:inset-x-4 md:bottom-4">
           <Link
+            data-card-part="quick"
             href={to}
             aria-label={soldOut ? `View ${product.title} (out of stock)` : `Add ${product.title} to bag (choose a size)`}
             title={soldOut ? "View product" : "Add to bag"}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-white text-ink shadow-sm transition hover:bg-ink hover:text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-white text-ink shadow-sm transition hover:bg-bronze-strong hover:text-white"
           >
             <BagPlus className="h-[18px] w-[18px]" />
           </Link>
@@ -80,14 +81,14 @@ export function ProductCard({ product, href }: { product: Card; href?: string })
           </Link>
         </h3>
         {product.style_code ? (
-          <span className="shrink-0 pt-0.5 text-[11px] tracking-wide text-neutral-600" title="Style code">
+          <span data-card-part="code" className="shrink-0 pt-0.5 text-[11px] tracking-wide text-neutral-600" title="Style code">
             {product.style_code}
           </span>
         ) : null}
       </div>
 
       {colours > 0 ? (
-        <details className="group/colors mt-1 text-[12px] text-neutral-600">
+        <details data-card-part="colours" className="group/colors mt-1 text-[12px] text-neutral-600">
           <summary className="inline-flex cursor-pointer list-none items-center gap-0.5 [&::-webkit-details-marker]:hidden">
             {colours} {colours === 1 ? "color" : "colors"}
             <ChevronUp aria-hidden className="h-3 w-3 rotate-180 transition group-open/colors:rotate-0" />
@@ -114,7 +115,7 @@ export function ProductCard({ product, href }: { product: Card; href?: string })
               <span className="sr-only">Was </span>
               {formatBDTCode(product.max_compare_at_minor)}
             </s>
-            <span className="text-[13px] font-normal text-danger">{discountLabel(product.min_price_minor, product.max_compare_at_minor)}</span>
+            <span data-card-part="discount" className="text-[13px] font-normal text-danger">{discountLabel(product.min_price_minor, product.max_compare_at_minor)}</span>
           </>
         ) : null}
       </p>

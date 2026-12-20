@@ -39,13 +39,13 @@ export function ProductCarousel({ id, title, children }: { id: string; title: st
   }
 
   const btn =
-    "flex h-9 w-9 items-center justify-center rounded-[4px] bg-white text-ink shadow-[0_1px_4px_rgba(0,0,0,0.12)] transition hover:bg-ink hover:text-white disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-ink";
+    "flex h-9 w-9 items-center justify-center rounded-[4px] bg-white text-ink shadow-[0_1px_4px_rgba(0,0,0,0.12)] transition hover:bg-bronze-strong hover:text-white disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white disabled:hover:text-ink";
   const scrollable = !(edges.start && edges.end);
 
   return (
     <section aria-labelledby={`${id}-heading`} className="font-catalog" data-testid={id}>
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h2 id={`${id}-heading`} className="text-[28px] font-medium tracking-tight text-ink md:text-[36px]">
+        <h2 id={`${id}-heading`} className="brand-title text-[28px] font-medium tracking-tight md:text-[36px]">
           {title}
         </h2>
         {scrollable ? (

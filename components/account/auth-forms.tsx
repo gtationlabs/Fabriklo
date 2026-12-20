@@ -12,7 +12,7 @@ import {
 
 const idle: AccountState = { ok: false, message: null };
 export const input = "mt-1 w-full rounded border border-line bg-white px-3 py-2.5 text-espresso focus:border-bronze focus:outline-none focus:ring-2 focus:ring-bronze/30";
-const btn = "w-full rounded bg-espresso px-5 py-3 font-medium text-cream hover:bg-charcoal disabled:opacity-60";
+const btn = "w-full rounded bg-bronze-strong px-5 py-3 font-medium text-cream hover:bg-bronze-deep disabled:opacity-60";
 
 export function Message({ state }: { state: AccountState }) {
   if (!state.message) return null;

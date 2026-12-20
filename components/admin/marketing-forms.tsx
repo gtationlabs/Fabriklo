@@ -19,7 +19,7 @@ import { ACTION_TYPES, CONDITION_FIELDS, CONDITION_OPS, TRIGGERS, TRIGGER_LABELS
 import { FormMessage, inputCls } from "./form-bits";
 
 const idle: ActionState = { ok: false, message: null };
-const btn = "rounded bg-espresso px-4 py-2 text-sm text-cream disabled:opacity-60";
+const btn = "rounded bg-bronze-strong px-4 py-2 text-sm text-cream disabled:opacity-60";
 const lbl = "block text-sm";
 const span = "font-medium text-espresso";
 const toLocalInput = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 16) : "");

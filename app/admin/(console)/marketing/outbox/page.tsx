@@ -32,7 +32,7 @@ export default async function OutboxPage({ searchParams }: PageProps<"/admin/mar
       </p>
       <nav className="flex flex-wrap gap-2 text-sm" aria-label="Status">
         {["all", ...OUTBOX_STATUSES].map((s) => (
-          <Link key={s} href={`/admin/marketing/outbox?status=${s}`} className={`rounded-full px-3 py-1 ${s === status && !focus ? "bg-espresso text-cream" : "bg-sand"}`}>{s}</Link>
+          <Link key={s} href={`/admin/marketing/outbox?status=${s}`} className={`rounded-full px-3 py-1 ${s === status && !focus ? "bg-bronze-strong text-cream" : "bg-sand"}`}>{s}</Link>
         ))}
       </nav>
       <table className="w-full text-xs" data-testid="outbox-table">

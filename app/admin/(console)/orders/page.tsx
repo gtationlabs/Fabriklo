@@ -72,7 +72,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
           <input type="hidden" name="view" value={view} />
           <label htmlFor="order-q" className="sr-only">Search orders</label>
           <input id="order-q" name="q" defaultValue={q} placeholder="Order no., phone or name" className="rounded border border-line bg-white px-3 py-2 text-sm" />
-          <button className="rounded bg-espresso px-3 py-2 text-sm text-cream">Search</button>
+          <button className="rounded bg-bronze-strong px-3 py-2 text-sm text-cream">Search</button>
         </form>
       </header>
       <nav aria-label="Order views" className="flex flex-wrap gap-2">
@@ -81,17 +81,17 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
             key={key}
             href={`/admin/orders?view=${key}`}
             aria-current={key === view ? "page" : undefined}
-            className={`rounded-full border px-3 py-1 text-sm ${key === view ? "border-espresso bg-espresso text-cream" : "border-line bg-white"}`}
+            className={`rounded-full border px-3 py-1 text-sm ${key === view ? "border-bronze-strong bg-bronze-strong text-cream" : "border-line bg-white"}`}
           >
             {v.label}
           </Link>
         ))}
       </nav>
       {error ? <p role="alert" className="text-danger">Could not load orders.</p> : null}
-      <div className="overflow-x-auto rounded-lg border border-line bg-white">
+      <div className="overflow-x-auto rounded-xl border border-line bg-white">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Orders</caption>
-          <thead className="border-b border-line bg-cream text-xs uppercase tracking-wider text-muted">
+          <thead className="border-b border-line bg-cream/60 text-[11px] uppercase tracking-wider text-muted">
             <tr>
               <th scope="col" className="px-4 py-3">Order</th>
               <th scope="col" className="px-4 py-3">Placed</th>
@@ -108,13 +108,13 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
             ) : rows.map((o) => (
               <tr key={o.id} data-testid="order-row">
                 <td className="px-4 py-2">
-                  <Link href={`/admin/orders/${o.id}`} className="font-medium hover:underline">{o.order_number}</Link>
+                  <Link href={`/admin/orders/${o.id}`} className="font-semibold text-bronze-strong hover:underline">{o.order_number}</Link>
                   {o.risk_review_status === "needs_review" ? <span className="ml-2"><StatusPill status="needs_review" /></span> : null}
                   {o.is_demo ? <DemoBadge className="ml-2" /> : null}
                 </td>
                 <td className="px-4 py-2 text-muted">{dateFmt.format(new Date(o.placed_at))}</td>
                 <td className="px-4 py-2">{o.customer_name}<span className="block text-xs text-muted">{o.customer_phone} · {o.shipping_address?.district}</span></td>
-                <td className="px-4 py-2">{formatBDT(o.total_minor)}</td>
+                <td className="px-4 py-2 font-medium tabular-nums">{formatBDT(o.total_minor)}</td>
                 <td className="px-4 py-2"><StatusPill status={o.fulfillment_status} /></td>
                 <td className="px-4 py-2"><StatusPill status={o.shipment_status} /></td>
                 <td className="px-4 py-2"><StatusPill status={o.payment_status} /></td>
@@ -124,10 +124,10 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
         </table>
       </div>
       {pages > 1 ? (
-        <nav aria-label="Pagination" className="flex gap-3 text-sm">
-          {page > 1 ? <Link href={href({ page: page - 1 })} className="underline">Previous</Link> : null}
-          <span>Page {page} of {pages}</span>
-          {page < pages ? <Link href={href({ page: page + 1 })} className="underline">Next</Link> : null}
+        <nav aria-label="Pagination" className="flex items-center gap-3 text-sm">
+          {page > 1 ? <Link href={href({ page: page - 1 })} className="rounded-lg border border-line bg-white px-3 py-1.5 font-medium text-espresso hover:bg-mist">Previous</Link> : null}
+          <span className="text-muted">Page {page} of {pages}</span>
+          {page < pages ? <Link href={href({ page: page + 1 })} className="rounded-lg border border-line bg-white px-3 py-1.5 font-medium text-espresso hover:bg-mist">Next</Link> : null}
         </nav>
       ) : null}
     </div>

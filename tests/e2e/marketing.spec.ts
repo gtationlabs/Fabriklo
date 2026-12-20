@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import * as OTPAuth from "otpauth";
 import { Pool } from "pg";
-import { createTestUser, deleteTestUser } from "./helpers";
+import { createTestUser, deleteTestUser, openAdminMenu } from "./helpers";
 
 /**
  * Slice 7 end to end, with the LABELLED MOCK message providers (the test server
@@ -80,7 +80,7 @@ test.describe("marketing, coupons and automation (mock providers)", () => {
     await signInWithMfa(admin, staffUser.email, staffUser.password);
 
     // Coupon: 10% off the whole order, one use per customer.
-    await admin.getByRole("link", { name: "Marketing" }).click();
+    await (await openAdminMenu(admin)).getByRole("link", { name: "Marketing overview" }).click();
     await expect(admin.getByRole("heading", { name: "Marketing" })).toBeVisible();
     await expect(admin.getByTestId("marketing-stats")).toContainText("Outbox");
     await admin.goto("/admin/marketing/coupons/new");

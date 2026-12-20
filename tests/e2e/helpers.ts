@@ -27,3 +27,14 @@ export async function createTestUser(role: string | null) {
 export async function deleteTestUser(id: string) {
   await serviceClient().auth.admin.deleteUser(id);
 }
+
+/** Opens every collapsed group in the admin sidebar (groups start closed unless they hold the current page). */
+export async function openAdminMenu(page: import("@playwright/test").Page) {
+  const nav = page.getByRole("navigation", { name: "Admin" });
+  for (let i = 0; i < 20; i++) {
+    const closed = nav.locator('button[aria-expanded="false"]');
+    if ((await closed.count()) === 0) return nav;
+    await closed.first().click();
+  }
+  return nav;
+}

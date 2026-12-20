@@ -7,7 +7,7 @@ import { Blocks } from "@/components/cms/blocks";
 import { BLOCK_TYPES, blocksSchema, type Block } from "@/lib/cms/blocks";
 
 const idle: PageActionState = { ok: false, message: null };
-const btn = "rounded bg-espresso px-3 py-2 text-sm text-cream hover:bg-charcoal disabled:opacity-60";
+const btn = "rounded bg-bronze-strong px-3 py-2 text-sm text-cream hover:bg-bronze-deep disabled:opacity-60";
 const small = "rounded border border-line px-2 py-1 text-xs disabled:opacity-40";
 const dateFmt = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dhaka" });
 

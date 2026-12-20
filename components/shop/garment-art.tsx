@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 /**
  * Flat garment illustrations for the rail section, used until staff upload real
  * photography. One silhouette per category, drawn front and back, filled with
@@ -154,18 +156,22 @@ export function GarmentArt({
   hex,
   side,
   brand,
+  quilted = false,
   className = "",
 }: {
   kind: GarmentKind;
   hex: string | null | undefined;
   side: "front" | "back";
   brand: string;
+  /** Draws stitched channels across the body (quilted / puffer pieces). */
+  quilted?: boolean;
   className?: string;
 }) {
   const fill = safeHex(hex);
   const light = isLight(fill);
   const ink = light ? "rgba(43,29,20,0.28)" : "rgba(255,255,255,0.32)";
-  const gid = `g-${kind}-${fill.slice(1)}-${side}`;
+  // Unique per drawing: a duplicate id inside a hidden copy (display: none) breaks the gradient and clip.
+  const gid = `g${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg viewBox="0 0 200 244" className={className} aria-hidden focusable="false">
       <defs>
@@ -177,6 +183,19 @@ export function GarmentArt({
       </defs>
       <path d={BODY[kind]} fill={fill} stroke="rgba(43,29,20,0.22)" strokeWidth="1.5" strokeLinejoin="round" />
       <path d={BODY[kind]} fill={`url(#${gid})`} />
+      {quilted ? (
+        <g clipPath={`url(#${gid}-clip)`}>
+          <clipPath id={`${gid}-clip`}>
+            <path d={BODY[kind]} />
+          </clipPath>
+          {Array.from({ length: 9 }, (_, i) => 44 + i * 20).map((y) => (
+            <g key={y}>
+              <path d={`M0 ${y - 10} Q100 ${y - 5} 200 ${y - 10}`} fill="none" stroke="#fff" strokeOpacity={light ? 0.18 : 0.06} strokeWidth="7" strokeLinecap="round" />
+              <path d={`M0 ${y} Q100 ${y + 5} 200 ${y}`} fill="none" stroke="#000" strokeOpacity="0.22" strokeWidth="1" />
+            </g>
+          ))}
+        </g>
+      ) : null}
       {side === "front" ? <FrontDetails kind={kind} ink={ink} /> : <BackDetails kind={kind} ink={ink} brand={brand} />}
     </svg>
   );

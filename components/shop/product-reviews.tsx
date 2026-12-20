@@ -19,7 +19,7 @@ export function ProductReviewsSection({ productId, slug, data, signedIn, default
   return (
     <section id="reviews" aria-labelledby="reviews-heading" className="mt-20 grid gap-10 lg:grid-cols-[320px_1fr]" data-testid="product-reviews">
       <div>
-        <h2 id="reviews-heading" className="text-[22px] font-medium text-ink">Reviews</h2>
+        <h2 id="reviews-heading" className="text-[22px] font-medium text-bronze-strong">Reviews</h2>
         {data.count ? (
           <p className="mt-2 flex items-center gap-3 text-[14px] text-neutral-700"><Stars rating={data.average ?? 0} /> {data.average?.toFixed(1)} from {data.count} review{data.count === 1 ? "" : "s"}</p>
         ) : (
@@ -51,7 +51,7 @@ export function ProductReviewsSection({ productId, slug, data, signedIn, default
               </div>
             </details>
           ) : (
-            <Link href={`/account/login?next=${encodeURIComponent(`/product/${slug}#reviews`)}`} className="inline-block border border-ink px-4 py-2 text-[14px] text-ink hover:bg-ink hover:text-white">Sign in to write a review</Link>
+            <Link href={`/account/login?next=${encodeURIComponent(`/product/${slug}#reviews`)}`} className="inline-block border border-bronze-strong px-4 py-2 text-[14px] text-bronze-strong hover:bg-bronze-strong hover:text-white">Sign in to write a review</Link>
           )}
         </div>
       </div>
